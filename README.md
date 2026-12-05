@@ -335,6 +335,6 @@ This catalog adapts and consolidates work from many upstream authors. Full sourc
 
 ## License
 
-ISC. Imported or adapted skills retain their upstream license files where required.
+MIT (see [`LICENSE`](LICENSE)). Imported or adapted skills retain their upstream license files where required.
 
 Rare UI component source is not vendored in this catalog. Any project that installs a Rare UI component must keep its notice in the copied source and add a README credit linking to rareui.com (MIT + Commons Clause + Attribution).

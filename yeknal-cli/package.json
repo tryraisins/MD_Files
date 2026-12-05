@@ -33,7 +33,7 @@
     "security-scanner"
   ],
   "author": "nubiaville",
-  "license": "ISC",
+  "license": "MIT",
   "engines": {
     "node": ">=18"
   },

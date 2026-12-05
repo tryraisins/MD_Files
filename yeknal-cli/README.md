@@ -392,4 +392,4 @@ The skill catalog this CLI installs adapts and consolidates work from many upstr
 
 ## License
 
-ISC
+MIT
