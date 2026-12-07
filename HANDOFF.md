@@ -6,7 +6,9 @@ HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag si
 
 ## Queued X post work, landed (2026-12-07)
 
-All seven queued items from the review below landed, one commit each, then a repin at `4481704` (CI green) and a portfolio sync in `977106a` (Pages deploy passed; live `/skills/free-assets/`, the performance `files.json` and the 60-skill count checked cache-busted). The npm package was not republished.
+All seven queued items from the review below landed, one commit each, then a repin at `4481704` (CI green) and a portfolio sync in `977106a` (Pages deploy passed; live `/skills/free-assets/`, the performance `files.json` and the 60-skill count checked cache-busted).
+
+**Published.** `yeknal@2.14.0` (`51d80d1`, repinned in `b4b360c`, CI green) from the local authenticated client, shasum `053de40fd612f3185c5c34e1f4e646aed6a06e85`, registry `latest` confirmed. End to end from the registry in a fresh folder: `npx yeknal@2.14.0 profiles` reports design 24, and `skills --project --skills free-assets,performance` installed `yeknal-free-assets` and `layout-shift.md` with its notice. Portfolio resynced to 2.14.0 in `36c29bd`, deploy passed. `package-lock.json` still says 2.12.2, as it did before this release.
 
 1. **Layout shift** (`dbaa5d5`): `yeknal-performance/references/layout-shift.md`, a fifth "stability" surface adapted from Emil Kowalski's MIT `fix-layout-shift` at `f2a50de`, with the notice in `layout-shift.LICENSE.txt`. It went to performance, not break-ui, because upstream itself separates the two and `bench-web.mjs` already measures CLS. The script is not vendored.
 2. **`yeknal-free-assets`** (`85de7f0`): new design-profile skill. Profiles assertion moved 23 to 24 as on earlier additions; published count 60. Licenses checked: Kenney, Quaternius, Poly Haven, ambientCG, ShareTextures CC0; the Met and NGA CC0 per item; Rijksmuseum PD/CC0. Smithsonian terms sit behind a bot check and are marked not fetched.
