@@ -966,7 +966,7 @@
     },
     "yeknal-pick-ui-library": {
       "title": "Pick a UI library",
-      "purpose": "Recommends the right library or inspectable source registry for a frontend need from a curated list, from accessible primitives to charts, toasts and drag and drop.",
+      "purpose": "Recommends the right library or inspectable source registry for a frontend need from a curated list, from accessible primitives to forms, tables, rich text, charts, toasts, drag and drop and programmatic video.",
       "tasks": [
         "design",
         "build"
@@ -974,6 +974,7 @@
       "whenToUse": [
         "You need a component library and don’t want to guess.",
         "You are choosing between options for charts, menus or virtualised lists.",
+        "You need forms, a data table, a rich-text editor, a node graph, uploads or a way to render video from code.",
         "You want something accessible and actively maintained."
       ],
       "avoid": "It only runs when you ask for it by name.",

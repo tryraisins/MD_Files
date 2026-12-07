@@ -1,13 +1,13 @@
 ---
 name: yeknal-pick-ui-library
-description: Pick a frontend library or inspectable source registry from a curated list of accessible primitives, React components, motion, charts, virtualization, drag and drop, toasts, and styling. Only runs when explicitly invoked.
+description: Pick a frontend library or inspectable source registry from a curated list of accessible primitives, React components, forms, tables, rich text, node graphs, uploads, motion, programmatic video, charts, virtualization, drag and drop, toasts, and styling. Only runs when explicitly invoked.
 metadata:
   rare-ui-reviewed-commit: b3efd6c290884a852b7af39d34df99a762dbbf3f
   rare-ui-upstream: swamimalode07/rare-ui
   rare-ui-license: MIT + Commons Clause + Attribution
   spell-ui-reviewed-commit: fffe96db7b67b44243bf35815916fdfc58fe5014
   oil-motion-reviewed-commit: eafd4a45dc9c996489df3c54ac4ebdcde2bd030b
-  last-reviewed: "2026-09-09"
+  last-reviewed: "2026-12-07"
 ---
 
 # Picking The Right Library
@@ -32,6 +32,7 @@ For source registries such as shadcn or Rare UI, inspect `components.json`, the 
 | Task | Library |
 | --- | --- |
 | Unstyled, accessible primitives (dialogs, popovers, menus, selects) | [shadcn/ui](https://ui.shadcn.com) on Radix by default; [base-ui](https://base-ui.com) only where the project already uses it |
+| Accessible behavior hooks for a custom design system that is not built on Radix | [React Aria](https://react-spectrum.adobe.com/react-aria/) (Apache-2.0). Adopt it as the system's foundation, not beside shadcn on the same surface |
 | Distinctive animated React source components in a shadcn-compatible project | Start with [Rare UI](https://www.rareui.com/components); also inspect [beUI](https://beui.dev/), [Spectrum UI](https://ui.spectrumhq.in/), or [Spell UI](https://github.com/xxtomm/spell-ui) when their exact component better fits the interaction. |
 | Command menus (⌘K palettes) | [cmdk](https://cmdk.paco.me) |
 | Toasts / notifications | [Sonner](https://sonner.emilkowal.ski) by default. [notch-toast](https://notch.devsethi.me) only in a React project that wants one edge-attached island replacing the stack, and only when notifications are sparse and nothing consequential rides on them. See the notification surfaces reference in `yeknal-ui-quality-baseline` for the override rules. |
@@ -51,7 +52,7 @@ For source registries such as shadcn or Rare UI, inspect `components.json`, the 
 | Dynamic OG images (HTML/CSS → SVG/PNG) | [Satori](https://github.com/vercel/satori) |
 | Syntax highlighting | [shiki](https://shiki.style) |
 | GPU-rendered backgrounds, gradients, glass, noise, distortion | [Shaders](https://github.com/shader-effects-inc/shaders) — MIT, WebGPU, ships its own agent skill; one hero canvas at most |
-| Rendered video from React (product demos, launch clips) | [Remotion](https://remotion.dev) with [snapcn](https://snapcn.dev) components — MIT, installed as source |
+| Rendered video from React (product demos, launch clips) | [Remotion](https://remotion.dev) with [snapcn](https://snapcn.dev) components. snapcn is MIT and installed as source. Remotion is free for individuals and companies of up to three people; larger companies need a paid company license, so check eligibility before choosing it. Otherwise see Programmatic video below |
 
 Reach for motion when you need springs, layout animations, exit animations, or gesture-driven values. A simple hover or fade doesn't need it — plain CSS transitions are the right tool there.
 
@@ -123,6 +124,31 @@ Library choice does not decide the chart. Read [data display](../yeknal-ui-quali
 | --- | --- |
 | Drag and drop | [dnd kit](https://dndkit.com) |
 | Virtualization (long lists, large tables) | [Virtuoso](https://virtuoso.dev) |
+
+### Forms, data and editing
+
+All MIT. Each is headless or unstyled enough to take the product's tokens; style it with the existing primitives rather than its demo theme.
+
+| Task | Library |
+| --- | --- |
+| Forms with validation | [React Hook Form](https://react-hook-form.com) with the project's schema library through its resolvers. Keep labels, errors and pending states to the baseline |
+| Sortable, filterable, paginated data tables | [TanStack Table](https://tanstack.com/table) (headless). Pair with Virtuoso past a few hundred rows |
+| Rich-text editing | [Tiptap](https://tiptap.dev) open-source core and extensions. Its Pro extensions and cloud collaboration are paid, so do not reach for them |
+| Node graphs, flow editors, diagrams | [React Flow](https://reactflow.dev) (`@xyflow/react`). The library is MIT; its Pro examples are a paid subscription and not needed |
+| Resumable or multi-source file uploads | [Uppy](https://uppy.io), self-hosted with the project's own upload endpoint or tus server. Its Transloadit and Companion services are optional; do not add a hosted account to get uploads |
+
+### Programmatic video and 3D scenes
+
+For rendered clips, explainers and launch films. Shot direction and scene craft live in `yeknal-product-scenes` and `yeknal-animate`; this table only picks the tool.
+
+| Task | Tool |
+| --- | --- |
+| Video from HTML, CSS and seekable animations, any web stack | [HyperFrames](https://github.com/heygen-com/hyperframes) open-source framework and CLI (Apache-2.0). Its Studio app has a paid Pro tier; the CLI does not need it |
+| Video from React components | Remotion, subject to the license note above |
+| Code-defined animation with a timeline editor | [Motion Canvas](https://motioncanvas.io) (MIT). Check recent releases before adopting; upstream activity has slowed |
+| Mathematical and technical explainers | [Manim Community](https://www.manim.community) (MIT, Python) |
+| Encoding, trimming, concatenating and packaging the final file | [FFmpeg](https://ffmpeg.org). LGPL or GPL depending on the build's enabled codecs; invoke it as a tool rather than linking it into shipped code |
+| An agent building or editing a Blender scene | [Blender MCP](https://github.com/ahujasid/blender-mcp) (GPL-3.0, a local tool, not shipped code). Its `execute_blender_code` tool runs arbitrary Python inside Blender: work on a copy of the `.blend` file and read any generated script before running it. Prefer `uvx mcp-for-blender setup` over piping a remote install script into a shell |
 
 ### State & styling
 
