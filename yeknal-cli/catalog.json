@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "51d80d1f4a9dbba5c468fc1f8b758d7568c1312c",
+  "sourceRevision": "ee9962d8d25769041ac67d184eb3c3350f5b36f0",
   "version": "2.14.0",
   "skills": [
     {
@@ -720,7 +720,7 @@
         "useful",
         "yeknal-design-reference-research"
       ],
-      "version": "9f7a38509c30e410dfb4062f2ba1c0a2b37724303f0057be7d6e3c1792edfdde",
+      "version": "29d3f3aedcc6755619f211c0abc6a1c1adfb687b1c53646e41445092c5f7f52c",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -734,8 +734,8 @@
         },
         {
           "path": "references/reference-match-loop.md",
-          "sha256": "598c59c43035acbf3e625c0bc3358574bc38a77cae16c27dc5cbcfc92d2bf802",
-          "size": 6954
+          "sha256": "34ec5b63167c5d42aeb8fe59a5d2656f7c453477d96153258493defcfdb45165",
+          "size": 9458
         },
         {
           "path": "references/responsive-matrix.md",
