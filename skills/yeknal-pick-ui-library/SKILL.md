@@ -92,6 +92,17 @@ Two questions decide, and only two:
 
 Never make any of them a default dependency, and never paste a demo wholesale.
 
+Reviewed on 2026-12-07 against the free-only rule (no account, payment, or trial):
+
+| Registry | Verdict |
+| --- | --- |
+| [affectUI](https://github.com/flohoeller/affectui) | The public repository is MIT. Its Pro components are a paid one-time purchase: use only what the MIT repository contains |
+| [Bencho](https://github.com/cabralorenzo/bencho) | The public repository is MIT, excluding the Bencho name and mark. A paid Pro tier exists: use only the repository's blocks |
+| [Evil Charts](https://github.com/legions-developer/evilcharts) | MIT, Apache ECharts styled for shadcn/ui. Consider it only in a project that already uses ECharts; recharts stays the general default |
+| transitions.dev | Rejected: its catalog needs an account and its useful parts sit behind a Pro plan |
+| Kobra | Rejected: no public source repository or license to inspect, and paid pricing |
+| Uizze | Rejected: full access is a paid plan behind a sign-in |
+
 ### Icons and loading feedback
 
 | Task | Library or primitive |
