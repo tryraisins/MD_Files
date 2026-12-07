@@ -6,7 +6,7 @@ metadata:
   source: https://github.com/cloudflare/security-audit-skill
   source-commit: c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
   baseline: Cloudflare security-audit skill; OWASP Top 10:2025 and OWASP ASVS 5.0
-  last-reviewed: "2026-10-24"
+  last-reviewed: "2026-12-07"
 ---
 
 # Security Audit
@@ -113,6 +113,16 @@ The default is `standard`. Record the profile and state it in the report.
 - **`deep`.** High-stakes or large targets. Split units per subsystem and lifecycle mode, run critic waves to a clean pass, keep candidate validation and record verification as separate fresh agents, and give carried `prior_covered_same_source` units an independent second pass.
 
 A **scoped** run covers named paths, one subsystem, one companion domain, or a diff between two refs. Seed units only for in-scope surfaces and mark everything else `out_of_scope`, never `covered`. A scoped or `quick` run presents itself as partial coverage.
+
+### Cadence
+
+A review that runs only before launch finds problems after they shipped. When the user asks how often to audit, or sets up recurring review:
+
+- **Every pull request** that touches authentication, authorization, sessions, money paths, file handling, input parsing, outbound requests, or secrets gets a scoped `quick` run over the diff between the base and head refs. A diff run is partial coverage and says so.
+- **Before a public launch** and **after a major dependency or framework upgrade**, run `standard` over the whole target, reading the prior ledgers so the run starts from recorded gaps.
+- **On a schedule** (for example quarterly) or after a public disclosure that affects the stack, run `standard` or `deep` with revalidation of every `confirmed` record whose source changed.
+
+Recommending a cadence is guidance mode. Wiring it into CI or a scheduler is separate work the user asks for, and an automated run still follows the execution boundary above.
 
 Profiles change breadth and redundancy. They never relax the candidate gate, the execution boundary, `needs_validation` discipline, schema validation, or independent verification of `confirmed` records.
 
