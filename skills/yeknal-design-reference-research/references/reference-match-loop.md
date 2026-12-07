@@ -27,6 +27,10 @@ Write the values where the project keeps its contract. If `DESIGN.md` exists, ex
 
 Record per-component values with their location, for example `launch chip: radius 15px, 1px #d3dff0 border, 1440 hero`. A rule a reviewer can check is a property and a value, not a relationship.
 
+Record the full value of every shorthand: all four corners of a radius, all four sides of padding and border. A script that reads one corner reports a plain radius where the reference has an irregular one, and the loop then repairs a difference that does not exist. Check one measured value against the rendered page before trusting the script for the rest.
+
+List the declared exceptions beside the values: places where the build is meant to differ, such as a second typeface for long instructions or a flatter surface on secondary pages. Each exception names what it covers. One that covers a family but not a colour leaves the colour scorable, so say which.
+
 ## 2. Plan sections and components
 
 Split the page into sections in the order the user's content needs. The reference supplies rhythm, density, and values. It does not supply a section list to copy one-to-one.
@@ -47,7 +51,9 @@ node tools/design-eval/capture.mjs --url <local-url> --out runs/<slug>/round-<n>
 node tools/design-eval/conformance.mjs --url <local-url> --out runs/<slug>/round-<n>/conformance.md --json runs/<slug>/round-<n>/conformance.json
 ```
 
-Hand the reviewer only the reference captures, the build captures, and the reference values. Withhold the source, the conversation, and earlier rounds' scores, so the reviewer scores the screen and not your intent. Use a fresh reviewer every round. A reviewer that remembers round two grades the improvement, not the match.
+Write the reviewer brief once, before round 1, and send the same brief every round. Clarifying it mid-loop, for example to say that data separators or functional controls are out of scope, changes what a score means, and the rounds stop being comparable. If the brief must change, restart the count at the new brief and say so in the report.
+
+Hand the reviewer only the reference captures, the build captures, the reference values, and the declared exceptions. Withhold the source, the conversation, and earlier rounds' scores, so the reviewer scores the screen and not your intent. Use a fresh reviewer every round. A reviewer that remembers round two grades the improvement, not the match.
 
 The reviewer scores each dimension from 1 to 5 against these anchors and scores the lower anchor when unsure:
 
@@ -74,10 +80,19 @@ The reviewer also lists up to five patterns the build shares with a default AI-g
 
 Fix the lowest-scoring dimension and every listed pattern, then run step 3 again with a new reviewer. Change one dimension per round when you can, so a score change can be attributed.
 
+Before repairing a finding, sort it:
+
+- **Drift:** the build departs from a recorded value. Repair it.
+- **Owner decision:** the fix would override a declared exception, add copy the interface standard says to cut, or change how a working control behaves. Do not repair it. List it for the user with the finding, its region, and what the repair would change. A dimension held down only by owner decisions is not a repair target for the next round.
+- **Measurement error:** the finding rests on a value the tools misread. Fix the tool, re-measure, and drop the finding.
+
+When a repair touches shared code, such as a layout, a token file, or a script that runs on the reference page too, run the project's existing regression checks for every page that uses it, the reference included, and compare against the same checks at the starting commit. A check that already failed at the start is reported as pre-existing, not counted against the round. A repair that adds failures is reverted or replaced before the round is scored.
+
 Stop at the first of these:
 
 - **Matched:** every scored dimension is 4 or higher, the pattern list is empty, and conformance has no high-severity failure.
 - **Plateau:** two consecutive rounds did not raise the lowest score. Another round would spend cost without progress, so report the blocker instead.
+- **Owner decisions:** every finding still holding a dimension below 4 is an owner decision. Stop and hand the list to the user rather than spending rounds on a plateau.
 - **Cap:** six rounds, unless the user set a different cap before the loop started.
 
 Conformance failures block the section whatever the scores say. Horizontal overflow, console errors, and an unreachable primary action outrank a perfect match.
@@ -95,7 +110,10 @@ A section that met the stop condition with **Matched** becomes part of the produ
 For every section, return:
 
 - the round table, with the score per dimension, the dimension repaired, and the change made;
-- the stop reason (matched, plateau, or cap) and the final scores;
-- every value that still does not match, with its width and region;
+- the stop reason (matched, plateau, owner decisions, or cap) and the final scores;
+- every value that still does not match, with its width and region, sorted into drift and owner decisions;
+- findings dropped as measurement errors, and the tool fix;
+- the regression checks run, with their results at the starting commit and after the last round;
+- any change to the reviewer brief, and the round it took effect;
 - the run folders, so anyone can repeat the captures and the review;
 - what was not verified: motion scored `null`, widths not captured, or a reference that rendered inconsistently.
