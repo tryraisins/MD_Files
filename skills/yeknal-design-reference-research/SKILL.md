@@ -1,11 +1,11 @@
 ---
 name: yeknal-design-reference-research
-description: Research interface references into an evidence ledger and implementation brief. Use before design or redesign when references or benchmark evidence should drive direction.
+description: Research interface references into an evidence ledger and implementation brief, and, when asked to build, match a chosen reference through a scored review loop. Use before design or redesign when references or benchmark evidence should drive direction.
 ---
 
 # Design reference research
 
-Convert references into decisions, not a collage. This skill is read-only unless the user also asks for implementation.
+Convert references into decisions, not a collage. This skill is read-only unless the user also asks for implementation. If they do, build through the [reference match loop](references/reference-match-loop.md).
 
 Apply `yeknal-ui-quality-baseline` to anything produced from the research. An approved design, an established brand, the repository design system, and working behavior all outrank external inspiration.
 
@@ -79,6 +79,10 @@ Every major decision must trace to one of four authorities: product content, use
 - Distinguish inspiration from evidence. Popularity labels, sponsorship, and gallery ordering are not quality measurements.
 - Adapt imported components to the product's tokens, semantics, accessibility, responsive behavior, bundle budget, and motion policy.
 
+## Build to match a reference
+
+When the user asks for the build as well as the research, and an approved reference is the direction authority, follow [references/reference-match-loop.md](references/reference-match-loop.md). The loop records the reference as exact values, builds one section at a time, and has a fresh reviewer score each capture against the reference. It repairs the weakest dimension until every score reaches 4 of 5, scores stop rising, or six rounds pass. It matches values and system, never the reference's copy, imagery, or brand assets, and it feeds approved values into `yeknal-design-system` rather than a parallel library.
+
 ## Required research output
 
 Return a compact package another designer or developer can act on:
@@ -87,5 +91,7 @@ Return a compact package another designer or developer can act on:
 2. **Evidence matrix** — source, observed pattern, classification, device or state, and relevance.
 3. **Synthesis and direction** — invariants, meaningful variants, risks, saturation note, thesis, structure, system decisions, and rejection list.
 4. **Responsive, state, and implementation handoff** — what reflows, moves, condenses, becomes a sheet, or stays fixed; component boundaries, existing primitives to reuse, and unknowns that need a rendered check.
+
+When the reference match loop ran, add its per-section round table, stop reason, remaining mismatches, and run folders.
 
 When access is blocked or a source is paywalled, label it `UNVERIFIED` for the unavailable claim and continue with other evidence. Never imply that transport success or a search snippet proves the interface was reviewed.

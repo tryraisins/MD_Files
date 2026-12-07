@@ -38,6 +38,19 @@
       "rationale": "Reference synthesis is a read-only evidence task before implementation, not generic visual generation."
     },
     {
+      "id": "reference-match-build-loop",
+      "prompt": "Build our landing page to match this reference site section by section, and keep reviewing each section against it until it matches.",
+      "primary": "yeknal-design-reference-research",
+      "secondary": [
+        "yeknal-ui-quality-baseline",
+        "yeknal-design-system"
+      ],
+      "mustNotLead": [
+        "yeknal-frontend-design"
+      ],
+      "rationale": "A reference is the direction authority and the work is a scored match loop, which the research skill owns; generic visual generation would ignore the reference."
+    },
+    {
       "id": "human-ai-agent-interface",
       "prompt": "Design the review, provenance, approval, undo, and failure experience for an AI agent that proposes and applies record changes.",
       "primary": "yeknal-human-ai-interface-design",

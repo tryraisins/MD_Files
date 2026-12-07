@@ -378,7 +378,8 @@
       "whenToUse": [
         "You are about to design or redesign something and want evidence first.",
         "The team disagrees about direction and needs references to compare.",
-        "You want patterns from real products, not gallery trends."
+        "You want patterns from real products, not gallery trends.",
+        "You want a build to match a chosen reference, checked section by section until it does."
       ],
       "example": {
         "ask": "Research how five scheduling apps handle rescheduling before we redesign ours.",
