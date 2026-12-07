@@ -48,7 +48,7 @@ Pencil dividers between the skill page's sections are still a repairable gap.
 - the 3 pre-existing ruled-skills overlaps;
 - the four owner decisions above.
 
-The live skill page shows the `ee9962d` pin, but its HTML does not include the reference file's text, so the new wording was checked only in the catalog. npm is still at 2.14.0, which predates `ee9962d`. Run artifacts were kept only in a session scratchpad and should be treated as gone.
+The live skill page shows the `ee9962d` pin, but its HTML does not include the reference file's text, so the new wording was checked only in the catalog. **Published `yeknal@2.14.1`** (bump `c3a8cde`, repin `443bb31`; CI green). It was published from the local authenticated client, shasum `7e5261bedefe1ec9be5db79deb789c2ec49eaa3a`, and the registry `latest` is confirmed. Checks before publishing: CLI tests 50/50, `catalog:check`, pack dry run (15 files). End to end from the registry: in a fresh git folder, `npx yeknal@2.14.1 skills --project --skills design-reference-research` installed the updated `reference-match-loop.md`. Note that project installs need the current folder to be inside a git repository. Run artifacts were kept only in a session scratchpad and should be treated as gone.
 
 ## Queued X post work, landed (2026-12-07)
 
