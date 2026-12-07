@@ -51,6 +51,17 @@ Slop spreads color and effect over the chrome: backgrounds, borders, buttons, la
 - App and dashboard surfaces stay neutral, because people look at them for hours and the content carries the color. Landing page surfaces may tint further into the product's world.
 - An approved design, established brand, or `DESIGN.md` outranks this default and can spend richness differently; record the exception where the system lives.
 
+Decide the surface's mode from what the visitor came to do on this surface, not from the product, then spend ambition to match:
+
+| Mode | The visitor | Ambition shows as |
+| --- | --- | --- |
+| Persuade | decides and acts: landing, pricing, campaign | a committed visual idea and real imagery |
+| Operate | completes a task: app, dashboard, settings, editor | precision, consistency, familiar patterns, quiet chrome |
+| Read | understands something: docs, articles, changelog | structure for comprehension and a comfortable reading measure |
+| Experience | is inside the work: portfolio, gallery, showcase | the work leading from the first viewport while the interface recedes |
+
+A developer tool's landing page is still Persuade, and a fashion label's documentation is still Read. The mode framing is adapted from Impeccable (Apache-2.0).
+
 ## Repair the smallest real UI surface
 
 For a UI fix or improvement request, identify the affected route, component, state, and target viewport before styling. Reconstruct the local design system and working interaction first; record confirmed defects separately from preferences or unverified assumptions.
@@ -233,6 +244,10 @@ Question defaults that make the result look generated rather than designed:
 - a terminal window, traffic-light chrome, or file-path breadcrumb on a product that is not a code tool, or a path that does not exist in the product;
 - a diagram drawn for atmosphere. It earns its place only by showing the real mechanism with labels a reader can follow; a more detailed diagram is not a better one.
 
+For each suspect element, run the removal test: name it precisely, state the job it does here, and take it out. If the meaning, state, action, hierarchy, and character survive and the screen reads more clearly, leave it out. If something real is lost, make the smallest correction in the existing system. Never replace a removed effect with a different effect. Adapted from MengTo's `no-ai-design-slop` skill (MIT).
+
+Emblems tied to militarism, supremacy, or hate movements, and their stylised variants, are never decoration or motif, even when the subject's world contains them; use that world's neutral forms. Content that documents such a symbol as fact stays as it is.
+
 The link-decoration, link-underline, invented-metric, testimonial, and logo-wall items are fixed rules, not style defaults, and stay as written. Every other item is an unmotivated default, not a banned device. One of them with a reason is a design choice; several arriving together with no reason from the brief are what reads as generated. Keep any the brief, the chosen style, or the product's own content earns, and be able to say what it does in this product. A chosen style skill such as `yeknal-minimalist-ui` or `yeknal-industrial-brutalist-ui` prescribes some of these devices on purpose, and its signature devices are the brief. Removing one you cannot justify is never a regression; the layout must still work without it.
 
 ## Small-element rule
@@ -258,6 +273,7 @@ Even when the task is only one button, badge, input, icon, loader, or skeleton:
 - Confirm that trimmed copy removed no required label, field instruction, error message, or accessible name, and that every remaining string reads as interface copy rather than marketing.
 - For a public launch, confirm the home page says what the product does in one clear line, each page has one dominant primary action, every page has an accurate title and description, the site has a working favicon, and no visible placeholder or template text remains.
 - Ask the template question: swap the product name for a competitor's. If the screen still fits unchanged, the direction is not specific enough. Name what is specific to this product in the copy, the richness moments, or the signature detail, and fix the part that fails.
+- Batch the visual review: on each look at the rendered result, fix everything that look shows before looking again. One defect per render round is slow and drifts.
 - Run relevant lint, type checks, tests, builds, and browser checks. A successful build is not visual proof.
 - Report what was verified, what failed, and what remains blocked without overclaiming.
 

@@ -124,6 +124,8 @@ Run this list on the full render, in order. It is about pacing and sequence, whi
 
 ## Verification
 
+Review on stills before any full render. Export the frames that carry the beats (the first frame, each action's settled result, and the last frame) as a contact sheet, and answer notes on stills. When a note has two opposite readings, show both on one still instead of guessing. Stop a running render as soon as a newer note makes it obsolete. Adapted from willdphan's `ui-wireframe-reveal` (MIT).
+
 1. Render a 2-second slice before the full composition. A broken first frame is the common failure, and it is cheap to catch.
 2. Watch the full render at 1x, muted, then with sound. Do not review it by scrubbing.
 3. Check the first two seconds for a black, blank, or mid-transition frame.

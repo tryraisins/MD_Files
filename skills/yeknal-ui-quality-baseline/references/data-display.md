@@ -49,6 +49,18 @@ Rules that come out of this:
 - Never display a computed value without its denominator when the denominator can change. "42 failures" means nothing without "of 1.2M requests".
 - Do not invent, round up, or imply a metric you do not have. If the data is a sample or an estimate, say so next to the number.
 
+### Sample data that adds up
+
+Generated dashboards give themselves away with numbers that disagree: a revenue card that does not match the chart under it, shares that sum to 98, round figures everywhere. When the screen uses sample or demo data:
+
+- Generate it from one seeded source, and compute every total, share, average, and delta from that source rather than typing them.
+- A headline figure equals the sum of the series or rows it summarises, for the same period and filter.
+- Shares sum to exactly 100 after rounding; allocate the remainder to the largest parts instead of rounding each independently.
+- Use realistic, uneven values in the right units, formatted with `Intl` in the product's locale, with tabular figures.
+- Label it as sample data on the screen, and say in the handoff which figures must come from real data before the screen is true.
+
+Adapted from Scrolltide's `ui-skill` (MIT). The rest of that skill funnels to a paid library and is not used.
+
 ## Tables
 
 - Alignment follows type: text left, numbers right, dates consistent, booleans as a word or an icon with a label.
