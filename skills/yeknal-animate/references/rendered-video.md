@@ -48,6 +48,15 @@ Build the vocabulary before choosing shots, not while rendering. [MotionVideo](h
 
 Two cautions. Its clips are references, not timing specifications: do not measure a duration off a reel and copy it, because the right duration depends on the content in your shot. And the site sells a paid agent skill pack, so link the free gallery and vendor nothing from it.
 
+## The idea before the polish
+
+Ideas from Kit Langton's public advice on making videos with AI (December 2026), reworded here.
+
+- **It must work at its crudest.** Before any render, tell the piece as boxes and placeholder text, or as a sentence per shot. If the joke, the reveal or the argument does not land in that form, rendering passes will not rescue it. "Make a cool video" is not an idea.
+- **The agent brainstorms; a person decides.** An agent produces many candidate ideas, most of them off. Use it for volume, then pick and sharpen the one that is actually good. Do not ship its first idea because it rendered nicely.
+- **A person sets the timing.** Agents misjudge duration. Watch each beat at 1x and lengthen or cut it until it reads to someone seeing it for the first time; do not accept the timing a script generated.
+- **Tension, then release.** Surprise needs a pattern to break. Establish a rhythm or a direction with a few consistent beats, hold it long enough to be expected, then break it once. Sketch the intended tension curve across the piece before building: mostly steady stretches with a few sharp changes.
+
 ## Sequence
 
 - The first 1.5 to 2 seconds carry the outcome or the problem. Not a logo, not a fade from black, not a brand sting. That window is where the viewer decides whether to keep watching.
@@ -85,7 +94,7 @@ Two cautions. Its clips are references, not timing specifications: do not measur
 
 ## Stack
 
-[Remotion](https://remotion.dev) writes compositions in React and renders them with a bundled Chromium. [snapcn](https://snapcn.dev) supplies Remotion components for the shots a software demo is made of (streaming AI answers, terminals, device frames, captions) as MIT source installed through the shadcn CLI. Nothing ships as a runtime dependency: the code lands in the project and you own it.
+[Remotion](https://remotion.dev) writes compositions in React and renders them with a bundled Chromium. It is free for individuals and companies of up to three people; larger companies need a paid license, so check before choosing it. `yeknal-pick-ui-library` lists free alternatives, including HyperFrames for HTML-based compositions. [snapcn](https://snapcn.dev) supplies Remotion components for the shots a software demo is made of (streaming AI answers, terminals, device frames, captions) as MIT source installed through the shadcn CLI. Nothing ships as a runtime dependency: the code lands in the project and you own it.
 
 Requirements: Node 20 or newer, and a render that downloads a browser on first run. Budget render time honestly; a 60-second 1080p render is minutes, not seconds, and it is not something to run on every save.
 
