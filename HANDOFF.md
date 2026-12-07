@@ -1,8 +1,32 @@
 # Project Handoff
 
-Last updated: 2026-11-07
+Last updated: 2026-12-07
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
+
+## X post review: the reference match loop (2026-12-07)
+
+Reviewed 31 X posts in two batches, read logged out in the built-in browser; image-only posts were read from their full-size images. **Filter, set by the owner:** recommend only free-to-use libraries, skills and sources; anything behind a sign-up, account, trial or payment is skipped.
+
+**Added.** `yeknal-design-reference-research/references/reference-match-loop.md`, adapted from Chris (@everestchris6)'s seven-slide workflow: record the reference as exact values, build per section, a fresh reviewer scores each capture against the reference, repair the weakest dimension. Departures from the source: 1-5 anchors to match `tools/design-eval/rubric.md`, a plateau stop (two rounds without the lowest score rising) beside the six-round cap, layout scored as grid and density so the no-copied-composition rule holds, conformance as a hard gate, and matched sections promoted through `yeknal-design-system` instead of a parallel `/library`. Routing case `reference-match-build-loop`, a presentation use case and a PROVENANCE credit came with it.
+
+**Verified.** skills-ref, `audit-skills.ps1` 0/0, link audit, routing 60 cases, cross-references 7/7, `catalog:check`, `sync-portfolio.js --validate` after the repin. CI green on `3b53fbb`. Portfolio synced in `de7c996` (it also caught up five skills changed since the last sync), Pages deploy passed, and the live page and `files.json` were checked cache-busted.
+
+**Unverified.** The loop has not run on a real build, and the routing case proves only that the dataset is well-formed.
+
+**Already covered, no change.** Cloudflare security-audit (the fork), the vibe-coded-site checklist (the web floor), Vox's prompt (the AGENTS.md interface standard), unslop, Taste Skill, Hallmark, Stageshow, Phosphor, GSAP, Remotion, Lighthouse, Fontshare, Vaul. realtimecolors and fontjoy stay rejected (2026-11-04); Skullet was already reviewed.
+
+**Queued, in order.** Each needs its license read before anything lands.
+
+1. A whole-app layout-shift pass from Emil Kowalski's `/fix-layout-shift` (aiforui.dev), into `yeknal-break-ui`.
+2. A free asset sourcing side skill with a per-asset license ledger: the public-domain libraries (Wikimedia Commons, Europeana, Internet Archive, Library of Congress, Smithsonian, Rijksmuseum, The Met, NYPL, NASA, National Gallery of Art) plus CC0 3D and texture sources (Kenney, Poly Haven, ambientCG, ShareTextures, Quaternius). Amazon Berkeley Objects is CC BY-NC, not open.
+3. `yeknal-pick-ui-library` gaps: React Hook Form, TanStack Table, Tiptap, React Flow, Uppy, React Aria; video rows for HyperFrames, Motion Canvas, Manim, FFmpeg and Blender MCP (ahujasid).
+4. Kit Langton's video directing rules for `yeknal-product-scenes` (the idea must survive its crudest form, a human sets beat timing, tension then release); Style Dictionary for `yeknal-design-system`.
+5. Method reviews of free skills: Impeccable (pbakaus), MengTo/Skills, Remotion's skills, willdphan's skills (`ui-wireframe-reveal`), Scrolltide's GitHub skills (low priority).
+6. Security review cadence (every pull request, not only before launch) in `yeknal-security-audit`; check the Cloudflare upstream for commits after `c1c8a8c`.
+7. License review before any `pick-ui-library` entry: boardui, kobra, evilcharts, transitions.dev, bencho. affectui and Uizze need checking for a sign-up gate.
+
+**Rejected.** Volume (trial to subscription), Mobbin, LottieFiles and Sketchfab downloads (account), Quixel/Fab and the Unity Asset Store (account), the Shadcn Labs short link (no content), Tryahd and the CapCut format post (video only), ComfyUI and Real-ESRGAN (AI generation, out of scope), Mantine, Chakra and daisyUI (compete with the shadcn default), and Finn's Blender download (an unvetted file run as a skill). A reply under Chris's post reports better output after deleting every design skill: about 20 skills here are design-related, so extend existing skills before adding new ones.
 
 ## Web floor: a build-time default, not another audit (2026-11-07)
 
