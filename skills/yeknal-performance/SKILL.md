@@ -1,8 +1,8 @@
 ---
 name: yeknal-performance
-description: Make an app faster by measuring startup, navigation, content load, and scroll, fixing the real bottleneck, and proving each win with before and after numbers. Use when an app feels slow to start, to change screens, to fill in, or to scroll.
+description: Make an app faster and steadier by measuring startup, navigation, content load, scroll, and layout shift, fixing the real bottleneck, and proving each win with before and after numbers. Use when an app feels slow to start, to change screens, to fill in, or to scroll, or when content jumps as it loads.
 metadata:
-  last-reviewed: "2026-10-23"
+  last-reviewed: "2026-12-07"
   boundary: "Measurement-driven. No claim without a before and after number."
 ---
 
@@ -15,6 +15,7 @@ Make the app faster by measuring, fixing, and measuring again. Every claim in th
 | Request | Use |
 | --- | --- |
 | "Make the app faster", "it feels slow", "startup takes forever", "scrolling stutters" | this skill |
+| "Content jumps", "the button moved as I tapped it", CLS | this skill, [layout shift](references/layout-shift.md) |
 | "The build fails", "this screen throws", "it broke after deploy" | `yeknal-troubleshoot` |
 | "Is this diff safe?" | `yeknal-review` |
 | "The animation feels wrong", motion craft | `yeknal-improve-animations` |
@@ -26,10 +27,10 @@ Performance is measured behavior, not a code pattern. Do not open with a fix lis
 ## Invocation
 
 ```
-/performance [--surface startup|screens|content|scroll] [--audit] [--budget metric=value]
+/performance [--surface startup|screens|content|scroll|stability] [--audit] [--budget metric=value]
 ```
 
-- `--surface` narrows the pass. Without it, cover all four surfaces.
+- `--surface` narrows the pass. Without it, cover all five surfaces.
 - `--audit` measures and reports without editing code.
 - `--budget` sets a target, for example `--budget lcp=2500 --budget startup=1500`.
 
@@ -49,6 +50,7 @@ Do not accept "slow" as a target. Convert the complaint into one measurable even
 | Screen open | "Clicking a row hangs" | Interaction to the next painted state, and time until the real content replaces the skeleton |
 | Content load | "Pages take ages to fill in" | Time to first useful content, time to complete data, waterfall depth, and the same numbers on page 5 or item 1,000 |
 | Scrolling | "It stutters" | Frame interval p50 and p95, dropped frames, long tasks on the main thread, and INP while scrolling |
+| Stability | "It jumps", "I tapped the wrong thing" | CLS per route at 390px and 1440px, plus every shift after interaction, each with the element that moved |
 
 Record the target in the same units as the measurement. "Feel faster" is not a target.
 
@@ -103,11 +105,12 @@ Detailed procedures live in the references; when the profile names a cost, [the 
 | Screen open | Route and component payload, request waterfalls, work on the interaction, unnecessary re-renders | [screens-and-content.md](references/screens-and-content.md) |
 | Content load | N+1 queries, missing indexes, over-fetching, no pagination, uncached reads, unoptimized images | [screens-and-content.md](references/screens-and-content.md) |
 | Scrolling | Unwindowed lists, layout thrash, per-scroll re-renders, long tasks, oversized images, memory pressure | [scrolling.md](references/scrolling.md) |
+| Stability | Font swaps without matched metrics, unsized media, late conditional blocks, labels and numbers that change width, scrollbars, client-only state | [layout-shift.md](references/layout-shift.md) |
 
 ## What counts as a win
 
 - The metric moved more than the measured noise floor.
-- The other three surfaces did not regress.
+- The other four surfaces did not regress.
 - Correctness held: same data, same states, same deep links, same empty and error behavior.
 - Accessibility held: focus order, announcements, reduced motion, contrast, keyboard paths.
 - The cost is honest: no content hidden, no feature removed, no stale cache presented as fresh, no fake skeleton replacing real content.

@@ -940,7 +940,7 @@
     },
     "yeknal-performance": {
       "title": "App performance",
-      "purpose": "Measures startup, screen navigation, content loading and scrolling on a throttled production build, finds the real bottleneck, then proves each fix with before and after benchmarks rather than intuition.",
+      "purpose": "Measures startup, screen navigation, content loading, scrolling and layout shift on a throttled production build, finds the real bottleneck, then proves each fix with before and after benchmarks rather than intuition.",
       "tasks": [
         "build",
         "review"
@@ -949,6 +949,7 @@
         "The app feels slow to start or slow to open a screen.",
         "Content takes too long to appear, especially older or deeper pages.",
         "Scrolling stutters or degrades during a long session.",
+        "Content jumps as it loads, or a button moves just before it is tapped.",
         "Every optimization needs a measured before and after."
       ],
       "avoid": "It is not failure diagnosis or a motion audit. Use Troubleshoot for a broken feature and Improve animations for motion craft.",

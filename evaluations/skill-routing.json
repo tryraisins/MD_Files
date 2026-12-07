@@ -2,6 +2,19 @@
   "schemaVersion": "1.0.0",
   "cases": [
     {
+      "id": "layout-shift-hunt",
+      "prompt": "Our pages jump around while they load and users keep tapping the wrong button. Find every layout shift, fix the causes, and show me before and after.",
+      "primary": "yeknal-performance",
+      "secondary": [
+        "yeknal-ui-quality-baseline"
+      ],
+      "mustNotLead": [
+        "yeknal-break-ui",
+        "yeknal-improve-animations"
+      ],
+      "rationale": "Layout shift is a measured stability surface with before and after evidence; worst-case data stress tests and motion craft are different jobs."
+    },
+    {
       "id": "redesign-existing-product",
       "prompt": "Redesign this existing dashboard without breaking its working filters or data flow.",
       "primary": "yeknal-redesign-existing-projects",

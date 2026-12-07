@@ -46,6 +46,7 @@ These match upstream skill names published on skills.sh. They are MIT-licensed u
 | `yeknal-design-taste-frontend`, `yeknal-design-taste-frontend-v1`, `yeknal-redesign-existing-projects`, `yeknal-high-end-visual-design`, `yeknal-minimalist-ui`, `yeknal-industrial-brutalist-ui`, `yeknal-stitch-design-taste`, `yeknal-gpt-taste`, `yeknal-full-output-enforcement`, `yeknal-image-to-code`, `yeknal-imagegen-frontend-web`, `yeknal-imagegen-frontend-mobile`, `yeknal-brandkit` | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) (Copyright 2026 Leonxlnx) | MIT |
 | `yeknal-animate` (absorbs the former `yeknal-emil-design-eng` reference material) | [emilkowalski/skills](https://github.com/emilkowalski/skills) (Copyright 2026 Emil Kowalski) | MIT |
 | `yeknal-break-ui` | [emilkowalski/skills](https://github.com/emilkowalski/skills) (Copyright 2026 Emil Kowalski) | MIT |
+| `yeknal-performance` (`references/layout-shift.md`, notice in `references/layout-shift.LICENSE.txt`) | [emilkowalski/skills `fix-layout-shift`](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/fix-layout-shift) at `f2a50de` (Copyright 2026 Emil Kowalski); method and cause catalog reworded, script not vendored | MIT |
 | `yeknal-ambition` | [DannyMac180/skills](https://github.com/DannyMac180/skills) (`be-ambitious`) (Copyright 2026 Dan McAteer) | MIT |
 
 ## Attribution-only (non-permissive or reference)
