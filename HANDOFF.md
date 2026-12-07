@@ -4,11 +4,57 @@ Last updated: 2026-12-07
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
 
+## Reference match loop, first real run (2026-12-07)
+
+Ran the loop on the portfolio: the homepage notebook was the reference, and `/skills/` and `/skills/review/` were the build. It was run on a local `astro preview` with the installed Chrome via `PW_CHANNEL=chrome`, because Playwright's bundled browser is missing and nothing was downloaded. It took 4 rounds and **stopped on plateau**; the lowest score went 2, 3, 3, 3. Scores per round, library | skill page, in the order type/spacing/colour/shape/layout:
+
+| Round | Library | Skill page |
+| --- | --- | --- |
+| 1 (baseline) | 3/3/3/2/3 | 3/3/3/2/3 |
+| 2 | 3/4/3/3/4 | 3/3/3/3/3 |
+| 3 | 3/4/3/3/4 | 3/3/3/3/3 |
+| 4 | 3/3/3/3/4 | 3/3/3/3/4 |
+
+**Portfolio repairs** (`a63d59b`, deployed):
+- highlighter on the active nav item and selected chip;
+- pencil dividers on the library and above the footer;
+- footer links set in Caveat, and a 34px kicker;
+- skill section headings clear their descenders.
+
+Two real bugs fixed:
+- `notebook-rules.ts` measured text inside hidden elements, which pushed the phone nav onto two lines;
+- the skill breadcrumb wrapped on phones; the current crumb is now visually hidden and kept for screen readers.
+
+**Regression evidence.** `ruled-skills.cjs` passed 21/24 at HEAD and 21/24 after the repairs; the 3 failures are pre-existing (kicker x H1 overlap on the library at 320px). The homepage `ruled.cjs` crashes at HEAD (`page.evaluate`, null `getBoundingClientRect`), independently of this work. Instead, all 24 and 27 homepage rule offsets (390px and 1440px) were compared directly: they are identical before and after.
+
+**Owner decisions, not repaired:**
+- whether DM Sans body text on the paper should be blue biro;
+- red-pen kickers above section H2s (adds copy);
+- restyling the chips, search box and outline buttons;
+- the DM Sans blue links on the paper.
+
+Pencil dividers between the skill page's sections are still a repairable gap.
+
+**Lessons folded back** (`ee9962d`, repinned `c11f0c8`, CI green, portfolio synced `0a7433d`):
+- write the reviewer brief once, before round 1;
+- record the full value of every shorthand and spot-check the measuring script; round 2 produced a false radius finding from a one-corner read;
+- list declared exceptions;
+- sort each finding into drift, owner decision or measurement error;
+- add an "owner decisions" stop;
+- rerun the existing regression checks against the starting commit when a repair touches shared code.
+
+**Still open:**
+- the homepage `ruled.cjs` crash;
+- the 3 pre-existing ruled-skills overlaps;
+- the four owner decisions above.
+
+The live skill page shows the `ee9962d` pin, but its HTML does not include the reference file's text, so the new wording was checked only in the catalog. npm is still at 2.14.0, which predates `ee9962d`. Run artifacts were kept only in a session scratchpad and should be treated as gone.
+
 ## Queued X post work, landed (2026-12-07)
 
 All seven queued items from the review below landed, one commit each, then a repin at `4481704` (CI green) and a portfolio sync in `977106a` (Pages deploy passed; live `/skills/free-assets/`, the performance `files.json` and the 60-skill count checked cache-busted).
 
-**Published.** `yeknal@2.14.0` (`51d80d1`, repinned in `b4b360c`, CI green) from the local authenticated client, shasum `053de40fd612f3185c5c34e1f4e646aed6a06e85`, registry `latest` confirmed. End to end from the registry in a fresh folder: `npx yeknal@2.14.0 profiles` reports design 24, and `skills --project --skills free-assets,performance` installed `yeknal-free-assets` and `layout-shift.md` with its notice. Portfolio resynced to 2.14.0 in `36c29bd`, deploy passed. `package-lock.json` still says 2.12.2, as it did before this release.
+**Published.** `yeknal@2.14.0` (`51d80d1`, repinned in `b4b360c`, CI green) from the local authenticated client, shasum `053de40fd612f3185c5c34e1f4e646aed6a06e85`, registry `latest` confirmed. End to end from the registry in a fresh folder: `npx yeknal@2.14.0 profiles` reports design 24, and `skills --project --skills free-assets,performance` installed `yeknal-free-assets` and `layout-shift.md` with its notice. Portfolio resynced to 2.14.0 in `36c29bd`, deploy passed. `package-lock.json` was brought up to 2.14.0 in `1734e89`.
 
 1. **Layout shift** (`dbaa5d5`): `yeknal-performance/references/layout-shift.md`, a fifth "stability" surface adapted from Emil Kowalski's MIT `fix-layout-shift` at `f2a50de`, with the notice in `layout-shift.LICENSE.txt`. It went to performance, not break-ui, because upstream itself separates the two and `bench-web.mjs` already measures CLS. The script is not vendored.
 2. **`yeknal-free-assets`** (`85de7f0`): new design-profile skill. Profiles assertion moved 23 to 24 as on earlier additions; published count 60. Licenses checked: Kenney, Quaternius, Poly Haven, ambientCG, ShareTextures CC0; the Met and NGA CC0 per item; Rijksmuseum PD/CC0. Smithsonian terms sit behind a bot check and are marked not fetched.
@@ -20,7 +66,7 @@ All seven queued items from the review below landed, one commit each, then a rep
 
 **Verified per commit:** skills-ref (run with `PYTHONUTF8=1` locally; the default Windows cp1252 locale fails on existing curly quotes, CI on Ubuntu does not), `audit-skills.ps1` 0/0, link audit, routing (62 cases), cross-references, `git diff --check`; CLI tests 50/50 and `verify-security-audit-contract.js` 18/18 where relevant.
 
-**Unverified:** none of the new guidance has been exercised on a real project: no layout-shift hunt, asset sourcing run, or reference match loop has been performed end to end.
+**Unverified:** none of the new guidance has been exercised on a real project: no layout-shift hunt or asset sourcing run has been performed end to end. The reference match loop has since run once (section above).
 
 ## X post review: the reference match loop (2026-12-07)
 
