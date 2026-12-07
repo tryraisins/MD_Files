@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "474103e81316d71faca87f308f199298848eaf08",
+  "sourceRevision": "3d353109f10cf4b423259c42be038f6db994b906",
   "version": "2.13.0",
   "skills": [
     {
@@ -210,7 +210,7 @@
         "works",
         "yeknal-animate"
       ],
-      "version": "885699c550ee0815c5d5887dfe37b6363530a1c5478ec8f90d5c327aef3300a6",
+      "version": "2af5208cff25e9049114a17fed0ce8dd620c90a4d2651134334e1937d376adbf",
       "files": [
         {
           "path": "RECIPES.md",
@@ -234,8 +234,8 @@
         },
         {
           "path": "references/rendered-video.md",
-          "sha256": "01b72f12c62a5ae04fe4ec54f91947801c64c621e3da336b6bc5e66ff32019c8",
-          "size": 10652
+          "sha256": "4120e7c2fe8170831a1191e88a95f504949a51b54dd602c244fa5aa16f974959",
+          "size": 12417
         },
         {
           "path": "SKILL.md",
@@ -759,10 +759,12 @@
       "description": "Build, audit, document, or migrate a product's design system: token layers, mapping hardcoded values onto tokens, component specs, drift detection, and adoption plans. Use when the request names a design system, tokens, component documentation, or inconsistency across an app.",
       "keywords": [
         "and",
+        "code",
         "completion",
         "component",
         "contract",
         "criteria",
+        "delivering",
         "design",
         "drift",
         "file",
@@ -782,12 +784,12 @@
         "values",
         "yeknal-design-system"
       ],
-      "version": "a5aaeb95987d6c085025deeb93412a24bea570a8b79595f966bfa66fe9c29f46",
+      "version": "1018ec2579b49d78cce857ac1b50a29caa99d941ef6976679da0e61983151af5",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "f3988b8632c6aa29c014287dec85857e4736ddc14f671b22e2320a4a49253338",
-          "size": 8231
+          "sha256": "6909ef745739e5a93fc0134bb6eaf4edb4cd66ce6e4c7e1d641b1fe15b190162",
+          "size": 9085
         }
       ]
     },
@@ -957,6 +959,31 @@
           "path": "SKILL.md",
           "sha256": "c01a402a2f67571a2b588ff3e4b78dc9894840ff3221fe256bd321809b03cc4e",
           "size": 10208
+        }
+      ]
+    },
+    {
+      "name": "yeknal-free-assets",
+      "description": "Source free-to-use images, archival media, 3D models, textures, HDRIs and game assets from sources that need no account or payment, verify each item's license, and keep a per-asset ledger with the attribution it owes. Use when a build, scene or video needs real assets that are not bought, generated or scraped.",
+      "keywords": [
+        "assets",
+        "fits",
+        "free",
+        "ledger",
+        "output",
+        "rules",
+        "sources",
+        "this",
+        "where",
+        "workflow",
+        "yeknal-free-assets"
+      ],
+      "version": "bbae3c9c6ec62329698fb5e9e9e3791ecc138f3b850803ce1052d76a9dcb7240",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7c25daf4d1e8608fe4d65b890d6c7a5f1b5041c4430346710e1174e172a845f3",
+          "size": 7921
         }
       ]
     },
@@ -1818,7 +1845,7 @@
     },
     {
       "name": "yeknal-performance",
-      "description": "Make an app faster by measuring startup, navigation, content load, and scroll, fixing the real bottleneck, and proving each win with before and after numbers. Use when an app feels slow to start, to change screens, to fill in, or to scroll.",
+      "description": "Make an app faster and steadier by measuring startup, navigation, content load, scroll, and layout shift, fixing the real bottleneck, and proving each win with before and after numbers. Use when an app feels slow to start, to change screens, to fill in, or to scroll, or when content jumps as it loads.",
       "keywords": [
         "and",
         "baseline",
@@ -1861,12 +1888,22 @@
         "workflow",
         "yeknal-performance"
       ],
-      "version": "784e18eec438c93177906718ae6e0711c323492ec013d088da6e09fb613e5677",
+      "version": "40b0620df3147153764587795552b89651833aecc360c71ffc30f79b6e5ced83",
       "files": [
         {
           "path": "references/fix-catalog.md",
           "sha256": "3431ff32eeaf411a2d7b34143b8617930b1648c3dbe95f77e9a2170d9ab8d09c",
           "size": 8281
+        },
+        {
+          "path": "references/layout-shift.LICENSE.txt",
+          "sha256": "28f6fce1c8b6acfc1a0edd344de51f831327621a47bbcba282e40feab539a050",
+          "size": 1260
+        },
+        {
+          "path": "references/layout-shift.md",
+          "sha256": "99aaeebf6b2174aadc235545c9c477c1fa7ffba4819456817ed04fecc5503416",
+          "size": 10090
         },
         {
           "path": "references/measuring.md",
@@ -1900,21 +1937,24 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "300c4bfc0a2ae06d7fc644b66f23985ccc777816944a7e1ca1b21f0a751c374b",
-          "size": 7495
+          "sha256": "3ef832adb3f609d0d2614e56083bd097385b117e631e3c524c5695cc8c54f2bc",
+          "size": 8052
         }
       ]
     },
     {
       "name": "yeknal-pick-ui-library",
-      "description": "Pick a frontend library or inspectable source registry from a curated list of accessible primitives, React components, motion, charts, virtualization, drag and drop, toasts, and styling. Only runs when explicitly invoked.",
+      "description": "Pick a frontend library or inspectable source registry from a curated list of accessible primitives, React components, forms, tables, rich text, node graphs, uploads, motion, programmatic video, charts, virtualization, drag and drop, toasts, and styling. Only runs when explicitly invoked.",
       "keywords": [
         "and",
         "animated",
         "charts",
         "component",
         "components",
+        "data",
+        "editing",
         "feedback",
+        "forms",
         "how",
         "icons",
         "interaction",
@@ -1926,21 +1966,24 @@
         "performance",
         "picking",
         "primitives",
+        "programmatic",
         "right",
+        "scenes",
         "state",
         "styling",
         "the",
         "this",
         "use",
+        "video",
         "visuals",
         "yeknal-pick-ui-library"
       ],
-      "version": "4004bbdec99bfe9bb44c18374acdccddb0aec386a29dfd1bcf982ec5ac6182af",
+      "version": "2f36ab1579e768c5d424e5b0328e8dbb5ab2d70f8459a955b4f5f15115f3344b",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "2db4bf63eed45ccd29962cf56264e17665a0efbd4e18e1154aba3ad3d38caadd",
-          "size": 12364
+          "sha256": "7cde514a957ebbb1f19b04577843ebefc07e0302cabea153c8e7a9389f8144d3",
+          "size": 16341
         }
       ]
     },
@@ -2336,6 +2379,7 @@
         "audit",
         "boundary",
         "budget",
+        "cadence",
         "cannot",
         "certainty",
         "confirm",
@@ -2377,7 +2421,7 @@
         "workflow",
         "yeknal-security-audit"
       ],
-      "version": "0a344c37237017dcb1b2623a8e3cc22fdc67e21fbc7862bbd7ee0f9e561ef379",
+      "version": "3abe542ff732f52d988b307d2a4c88e6546ba161f8fd9c7729db66064dcd171e",
       "files": [
         {
           "path": "LICENSE.txt",
@@ -2471,8 +2515,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "5e8b7cf641b9fc068ca61e4bc76ad74f9a89e8b2521413900876306d3a804339",
-          "size": 23156
+          "sha256": "3722545c08a3dcba00a772616facd52625ac720ee010e54adae8e460ff2555ce",
+          "size": 24132
         }
       ]
     },
@@ -2932,7 +2976,7 @@
         "universal",
         "verification"
       ],
-      "version": "9b163af025a856816882a5600745344ba647446a1ccd9a8cf3e2935e7d28253a",
+      "version": "bade69b5eca90747d145153d7bfa139d09e2ba698f5aeaeb0c1717e471b25ab6",
       "files": [
         {
           "path": "references/accessibility-design.md",
@@ -2956,8 +3000,8 @@
         },
         {
           "path": "references/data-display.md",
-          "sha256": "61557decd293fbe6015aa859a1ed44c7ca4e78d075f3a9b1aee096c09d97e216",
-          "size": 6180
+          "sha256": "80ef340b39ef9d347d2762988a1d0ad15e0312da5783d50f5ddc1f69b03e8ba0",
+          "size": 7152
         },
         {
           "path": "references/effects-and-blends.md",
@@ -3001,8 +3045,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "304cd8875a70c27c2d3c9840f853d9e2c05abc5c783847664a361bcd1dcad77b",
-          "size": 31165
+          "sha256": "d335c41a86abdfbad65a5275cfc7f81e13908c6effa6eced497540c03c96136e",
+          "size": 32845
         }
       ]
     },
