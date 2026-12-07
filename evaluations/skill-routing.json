@@ -2,6 +2,19 @@
   "schemaVersion": "1.0.0",
   "cases": [
     {
+      "id": "free-asset-sourcing",
+      "prompt": "Find free public-domain or CC0 images and 3D textures for this landing page scene, nothing behind a sign-up, and tell me what credit each one needs.",
+      "primary": "yeknal-free-assets",
+      "secondary": [
+        "yeknal-product-scenes"
+      ],
+      "mustNotLead": [
+        "yeknal-pick-ui-library",
+        "yeknal-research-analysis"
+      ],
+      "rationale": "Licensed asset sourcing with a per-item ledger is its own job, distinct from choosing code libraries or general research."
+    },
+    {
       "id": "layout-shift-hunt",
       "prompt": "Our pages jump around while they load and users keep tapping the wrong button. Find every layout shift, fix the causes, and show me before and after.",
       "primary": "yeknal-performance",

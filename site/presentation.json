@@ -1036,6 +1036,28 @@
         "yeknal-finalize"
       ]
     },
+    "yeknal-free-assets": {
+      "title": "Free assets",
+      "purpose": "Finds free-to-use images, archival media, 3D models, textures and HDRIs from sources that need no account, checks the license on each item's own page, and records every file in a ledger that drives the credits the product owes.",
+      "tasks": [
+        "design"
+      ],
+      "whenToUse": [
+        "A page, scene or video needs real photos, archival images, 3D models or textures.",
+        "You want public-domain or CC0 material instead of buying or generating it.",
+        "A project already uses assets and nobody can say where they came from."
+      ],
+      "avoid": "Not for typefaces, icon families or UI components, which have their own skills, and not for generated media.",
+      "example": {
+        "ask": "Find free CC0 textures and an HDRI for this product scene, and record where they came from.",
+        "outcome": "It searches CC0 sources first, confirms each file's license on its own page, keeps the originals in the project, and writes an ASSETS.md row per file with the attribution any of them requires."
+      },
+      "related": [
+        "yeknal-product-scenes",
+        "yeknal-animate",
+        "yeknal-ui-quality-baseline"
+      ]
+    },
     "yeknal-product-scenes": {
       "title": "Product scenes",
       "purpose": "Builds authored faux product UI for marketing and social surfaces, such as hero stills, feature cards, cursor demos and bento grids, derived from the real product and labelled so a picture is never mistaken for a live screenshot.",
