@@ -51,6 +51,14 @@ Write it for an agent: concrete values, roles, and explicit never-do rules. Pros
 
 Check the contract in a clean room: a fresh agent given only `DESIGN.md` should build a conforming component. If it has to ask where a value or a role comes from, the contract is incomplete.
 
+## Delivering tokens to code
+
+Keep one machine-readable token source and generate every platform's output from it. Hand-maintained copies of the same palette in CSS, Swift and Kotlin drift within a release.
+
+- One web app with CSS custom properties and Tailwind: the CSS token file is the source. Do not add a build tool for a single target.
+- Two or more targets (web plus iOS, Android, email, or a JavaScript theme object): write tokens as JSON in the [Design Tokens Community Group](https://www.designtokens.org) format and generate outputs with [Style Dictionary](https://styledictionary.com) (Apache-2.0, v5 reads that format). Commit the source; regenerate, never hand-edit, the outputs.
+- Either way, `DESIGN.md` documents roles and rules, and the token source holds values. If they disagree, the token source wins and `DESIGN.md` is the defect.
+
 ## Mapping hardcoded values onto tokens
 
 This is the highest-value job and the most commonly done badly. It is **read-only** by default: report, never edit, unless the user asks for the migration.
