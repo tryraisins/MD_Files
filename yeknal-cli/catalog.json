@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "73ddf7fb39bd8a83c8e098ddd5673753d467e055",
+  "sourceRevision": "474103e81316d71faca87f308f199298848eaf08",
   "version": "2.13.0",
   "skills": [
     {
@@ -692,7 +692,7 @@
     },
     {
       "name": "yeknal-design-reference-research",
-      "description": "Research interface references into an evidence ledger and implementation brief. Use before design or redesign when references or benchmark evidence should drive direction.",
+      "description": "Research interface references into an evidence ledger and implementation brief, and, when asked to build, match a chosen reference through a scored review loop. Use before design or redesign when references or benchmark evidence should drive direction.",
       "keywords": [
         "and",
         "before",
@@ -704,6 +704,7 @@
         "extract",
         "fit",
         "frame",
+        "match",
         "originality",
         "output",
         "patterns",
@@ -719,7 +720,7 @@
         "useful",
         "yeknal-design-reference-research"
       ],
-      "version": "a52ca560f5b9a552bcddf72d22a970d8fd9229227467f5170bf6a4e6900aa8cb",
+      "version": "9f7a38509c30e410dfb4062f2ba1c0a2b37724303f0057be7d6e3c1792edfdde",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -730,6 +731,11 @@
           "path": "references/pattern-atlas.md",
           "sha256": "c4b5ab88259601e476ee0623336017817bca6ae9327bcde13870ef78b1cd9461",
           "size": 5093
+        },
+        {
+          "path": "references/reference-match-loop.md",
+          "sha256": "598c59c43035acbf3e625c0bc3358574bc38a77cae16c27dc5cbcfc92d2bf802",
+          "size": 6954
         },
         {
           "path": "references/responsive-matrix.md",
@@ -743,8 +749,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "8a913befebfe98acc3d8f9b1e4f4d100426f2994ace3f144163c78d1597d7a9c",
-          "size": 5912
+          "sha256": "2076b210b6a0ab7d655b282b316f3401cb5f2ce43a99b073e9501e62ff9a979d",
+          "size": 6854
         }
       ]
     },
