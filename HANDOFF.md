@@ -4,6 +4,22 @@ Last updated: 2026-12-07
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
 
+## Queued X post work, landed (2026-12-07)
+
+All seven queued items from the review below landed, one commit each, then a repin at `4481704` (CI green) and a portfolio sync in `977106a` (Pages deploy passed; live `/skills/free-assets/`, the performance `files.json` and the 60-skill count checked cache-busted). The npm package was not republished.
+
+1. **Layout shift** (`dbaa5d5`): `yeknal-performance/references/layout-shift.md`, a fifth "stability" surface adapted from Emil Kowalski's MIT `fix-layout-shift` at `f2a50de`, with the notice in `layout-shift.LICENSE.txt`. It went to performance, not break-ui, because upstream itself separates the two and `bench-web.mjs` already measures CLS. The script is not vendored.
+2. **`yeknal-free-assets`** (`85de7f0`): new design-profile skill. Profiles assertion moved 23 to 24 as on earlier additions; published count 60. Licenses checked: Kenney, Quaternius, Poly Haven, ambientCG, ShareTextures CC0; the Met and NGA CC0 per item; Rijksmuseum PD/CC0. Smithsonian terms sit behind a bot check and are marked not fetched.
+3. **pick-ui-library** (`ea92981`): React Aria, React Hook Form, TanStack Table, Tiptap core, React Flow, Uppy, and a programmatic video table (HyperFrames, Motion Canvas, Manim, FFmpeg, Blender MCP). **Corrected:** Remotion is free only for individuals and companies of up to three people, not MIT.
+4. **Directing and tokens** (`7d6a0c0`, `4b6d5be`): Kit Langton's idea-first rules in `rendered-video.md`; DTCG plus Style Dictionary for two or more token targets in `yeknal-design-system`.
+5. **Method review** (`5290919`): surface modes, batched visual review and the loaded-symbol rule (Impeccable, Apache-2.0); the removal test (MengTo, MIT); sample data that adds up (Scrolltide `ui-skill`, MIT; its paid-library funnel not used); stills before renders (willdphan, MIT). `remotion-dev/skills` has no license file and was not used.
+6. **Security cadence** (`74e5039`): per-PR scoped runs, pre-launch and post-upgrade full runs, scheduled revalidation. Cloudflare upstream unchanged at `c1c8a8c`.
+7. **Registries** (`3d35310`): affectUI and Bencho public repos MIT with paid Pro excluded; Evil Charts MIT, only where ECharts is in use; transitions.dev, Kobra and Uizze rejected.
+
+**Verified per commit:** skills-ref (run with `PYTHONUTF8=1` locally; the default Windows cp1252 locale fails on existing curly quotes, CI on Ubuntu does not), `audit-skills.ps1` 0/0, link audit, routing (62 cases), cross-references, `git diff --check`; CLI tests 50/50 and `verify-security-audit-contract.js` 18/18 where relevant.
+
+**Unverified:** none of the new guidance has been exercised on a real project: no layout-shift hunt, asset sourcing run, or reference match loop has been performed end to end.
+
 ## X post review: the reference match loop (2026-12-07)
 
 Reviewed 31 X posts in two batches, read logged out in the built-in browser; image-only posts were read from their full-size images. **Filter, set by the owner:** recommend only free-to-use libraries, skills and sources; anything behind a sign-up, account, trial or payment is skipped.
@@ -16,10 +32,10 @@ Reviewed 31 X posts in two batches, read logged out in the built-in browser; ima
 
 **Already covered, no change.** Cloudflare security-audit (the fork), the vibe-coded-site checklist (the web floor), Vox's prompt (the AGENTS.md interface standard), unslop, Taste Skill, Hallmark, Stageshow, Phosphor, GSAP, Remotion, Lighthouse, Fontshare, Vaul. realtimecolors and fontjoy stay rejected (2026-11-04); Skullet was already reviewed.
 
-**Queued, in order.** Each needs its license read before anything lands.
+**Queued, in order** (all landed; see the section above). Each needed its license read before anything landed.
 
 1. A whole-app layout-shift pass from Emil Kowalski's `/fix-layout-shift` (aiforui.dev), into `yeknal-break-ui`.
-2. A free asset sourcing side skill with a per-asset license ledger: the public-domain libraries (Wikimedia Commons, Europeana, Internet Archive, Library of Congress, Smithsonian, Rijksmuseum, The Met, NYPL, NASA, National Gallery of Art) plus CC0 3D and texture sources (Kenney, Poly Haven, ambientCG, ShareTextures, Quaternius). Amazon Berkeley Objects is CC BY-NC, not open.
+2. A free asset sourcing side skill with a per-asset license ledger: the public-domain libraries (Wikimedia Commons, Europeana, Internet Archive, Library of Congress, Smithsonian, Rijksmuseum, The Met, NYPL, NASA, National Gallery of Art) plus CC0 3D and texture sources (Kenney, Poly Haven, ambientCG, ShareTextures, Quaternius). Correction on checking: Amazon Berkeley Objects is CC BY 4.0, not CC BY-NC.
 3. `yeknal-pick-ui-library` gaps: React Hook Form, TanStack Table, Tiptap, React Flow, Uppy, React Aria; video rows for HyperFrames, Motion Canvas, Manim, FFmpeg and Blender MCP (ahujasid).
 4. Kit Langton's video directing rules for `yeknal-product-scenes` (the idea must survive its crudest form, a human sets beat timing, tension then release); Style Dictionary for `yeknal-design-system`.
 5. Method reviews of free skills: Impeccable (pbakaus), MengTo/Skills, Remotion's skills, willdphan's skills (`ui-wireframe-reveal`), Scrolltide's GitHub skills (low priority).
