@@ -4,6 +4,14 @@ Last updated: 2026-12-13
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
 
+## Release 2.15.1: setup report leads with a verdict (2026-12-13, published)
+
+**Changed:** `setup` text output (`b031797`) now opens with a one-line outcome, lists connected agents one per line with their caveat beneath, and ends with a `Next` block. `--json` is unchanged. Bump `3c7fc78^`, catalog repinned in `3c7fc78`, CI "Validate skills and CLI" green.
+
+**Published.** `yeknal@2.15.1` from the local authenticated client, shasum `5a3b81d0e5bb695796add5f343b8a65effe0b4c7`, registry `latest` confirmed. Checks before publishing: CLI tests 50/50, `catalog:check`, pack dry run (15 files). End to end from the registry: `npx yeknal@2.15.1 setup` in an isolated `YEKNAL_HOME` printed the new layout. Portfolio not resynced; no skill changed.
+
+**Known, pre-existing:** `tools/verify-archived-cleanup.js` fails its "default sync" scenario (`yeknal-git` missing the `yeknal-*` skills) with or without this change.
+
 ## X post batch 3: code film (2026-12-13, published)
 
 Eight posts reviewed. Only two carried usable material: @flxrnc's article "The Fable 5.2 Motion Playbook" and `scrolltide/ai-studio-skill`.
