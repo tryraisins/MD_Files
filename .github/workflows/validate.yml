@@ -71,6 +71,9 @@ jobs:
       - name: Check the security-audit evidence contract
         run: node tools/verify-security-audit-contract.js
 
+      - name: Verify archived-skill cleanup end to end
+        run: node tools/verify-archived-cleanup.js
+
       - name: Check changed whitespace
         shell: pwsh
         env:
