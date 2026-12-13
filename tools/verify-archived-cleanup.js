@@ -54,6 +54,17 @@ function isolatedEnv(root, active) {
   return Object.assign(env, active);
 }
 
+// A refused restore is reported as a warning, not an exit code, so failures
+// quote the report's warnings to say why the folder did not come back.
+function restoreWarnings(run) {
+  try {
+    const report = JSON.parse(run.stdout);
+    return `restore warnings: ${JSON.stringify(report.warnings)}; preserved: ${JSON.stringify(report.preserved)}`;
+  } catch {
+    return `restore output: ${run.stdout}${run.stderr}`;
+  }
+}
+
 function runCli(env, args, cwd = CLI_ROOT) {
   return spawnSync(process.execPath, [CLI, ...args], { cwd, env, encoding: "utf8" });
 }
@@ -167,7 +178,7 @@ async function scenarioSetupMigration(root) {
 
   const restored = runCli(env, ["setup", "--restore", "all", "--json"], root);
   assert.equal(restored.status, 0, restored.stderr || restored.stdout);
-  assert.ok(fs.existsSync(path.join(folder, "SKILL.md")), "restore must return the archived skill");
+  assert.ok(fs.existsSync(path.join(folder, "SKILL.md")), `restore must return the archived skill; ${restoreWarnings(restored)}`);
   return `setup --migrate retired it with backup ${retired.id}; --restore all returned it`;
 }
 
@@ -198,8 +209,8 @@ async function scenarioDefaultSetup(root) {
 
   const restored = runCli(env, ["setup", "--restore", "all", "--json"], root);
   assert.equal(restored.status, 0, restored.stderr || restored.stdout);
-  assert.ok(fs.existsSync(path.join(kiro, "skills", BRAINSTORM, "SKILL.md")));
-  assert.ok(fs.existsSync(path.join(home, ".agents", "skills", "yeknal-animation-vocabulary", "SKILL.md")));
+  assert.ok(fs.existsSync(path.join(kiro, "skills", BRAINSTORM, "SKILL.md")), `restore must return ${BRAINSTORM}; ${restoreWarnings(restored)}`);
+  assert.ok(fs.existsSync(path.join(home, ".agents", "skills", "yeknal-animation-vocabulary", "SKILL.md")), `restore must return yeknal-animation-vocabulary; ${restoreWarnings(restored)}`);
   return "setup with no agent list connected both detected agents, retired archived leftovers across roots, kept catalog skills, and restored them";
 }
 
