@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "933186df29a52eeca971a31dfd95cf332c773bdb",
-  "version": "2.15.0",
+  "sourceRevision": "4738ea19e4db938ddb85ede69c258352b1576558",
+  "version": "2.15.1",
   "skills": [
     {
       "name": "yeknal-add-changelog",
