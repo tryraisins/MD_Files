@@ -4,6 +4,12 @@ Last updated: 2026-12-13
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
 
+## Unreleased: archived-cleanup check in CI and POSIX restore fix (2026-12-13)
+
+**CI:** "Validate skills and CLI" now runs `node tools/verify-archived-cleanup.js` (`2b0c95f`). Its restore assertions quote the report's warnings on failure (`82e6a7a`).
+
+**Bug found by it, fixed in `7da54f3`:** `setup --restore` failed on Linux and macOS for every backup. `restore()` in `yeknal-cli/lib/migration.js` made the target folder exclusively, then ran `fs.cp(temporary, target, { errorOnExist: true })`; POSIX Node refuses the existing destination directory with `EEXIST`, while Windows Node does not, so local runs passed. Restore now copies the backup's entries into the new folder. CI run 49154235226 is green with all six scenarios passing on Linux. **Not on npm:** `yeknal@2.15.1` still carries the bug; release 2.15.2 to ship it.
+
 ## Release 2.15.1: setup report leads with a verdict (2026-12-13, published)
 
 **Changed:** `setup` text output (`b031797`) now opens with a one-line outcome, lists connected agents one per line with their caveat beneath, and ends with a `Next` block. `--json` is unchanged. Bump `3c7fc78^`, catalog repinned in `3c7fc78`, CI "Validate skills and CLI" green.
