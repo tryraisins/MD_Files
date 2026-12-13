@@ -343,7 +343,12 @@ function makeMigration(ctx, agents, manifest, result, cwd) {
         // rename alone can overwrite empty directories, so never use it here.
         await fs.mkdir(target);
         await noLinks(target);
-        await fs.cp(temporary, target, { recursive: true, errorOnExist: true, force: false, preserveTimestamps: true });
+        // Copy entries into the new folder rather than the folder itself:
+        // on POSIX, cp with errorOnExist refuses the target directory we just
+        // created, which made every restore fail outside Windows.
+        for (const entry of await fs.readdir(temporary)) {
+          await fs.cp(path.join(temporary, entry), path.join(target, entry), { recursive: true, errorOnExist: true, force: false, preserveTimestamps: true });
+        }
         if (contentIdentity(await snapshot(target)) !== record.identity) throw new Error(`Restore content verification failed; backup retained: ${record.id}`);
         await fs.rm(temporary, { recursive: true });
         result.restored.push({ id: record.id, originalPath: target, backupPath: record.backupPath });
