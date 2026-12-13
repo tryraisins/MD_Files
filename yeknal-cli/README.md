@@ -16,7 +16,7 @@ Install [Node.js](https://nodejs.org) 18 or later, make sure at least one suppor
 npx yeknal setup
 ~~~
 
-Restart the agent or start a new session. Setup prepares a connection for every agent it detects without prompting, and retires curated archived skills with recoverable backups unless you pass `--keep-archived`. Some integrations still need you: if the output lists a Manual connection, follow the steps and the documentation link it prints. After that, the agent can look up guidance itself, and you can do the same by hand from inside any repository:
+Restart the agent or start a new session. Setup prepares a connection for every agent it detects without prompting, and retires curated archived skills with recoverable backups unless you pass `--keep-archived`. Some integrations still need you: if the output lists Manual steps, follow them. After that, the agent can look up guidance itself, and you can do the same by hand from inside any repository:
 
 ~~~bash
 npx yeknal search "review a diff"

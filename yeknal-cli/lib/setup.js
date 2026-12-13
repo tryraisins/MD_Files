@@ -283,6 +283,17 @@ async function runSetup(args = [], options = {}) {
     const attention = result.warnings.filter(needsAttention);
     const notes = result.warnings.filter((warning) => !informational.has(warning) && !needsAttention(warning));
     const write = (line = "") => output.write(`${line}\n`);
+    const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+    const connecting = !flags.remove && !flags.backups && !flags.restore;
+    // Per-agent caveats are shown under their agent, not repeated in Notes.
+    const agentNotes = new Map();
+    for (const item of result.connected) {
+      const agent = agents.find((entry) => entry.id === item.id);
+      if (agent && agent.warning && result.warnings.includes(agent.warning)) agentNotes.set(item.id, agent.warning);
+    }
+    const shownNotes = new Set(agentNotes.values());
+    const generalNotes = notes.filter((note) => !shownNotes.has(note));
+    const failures = attention.length + result.preserved.length;
     const agentLine = (agent) => {
       if (!agent.aliasOf) return `${agent.label} - ${agent.mode}`;
       const target = agents.find((item) => item.id === agent.aliasOf);
@@ -295,26 +306,37 @@ async function runSetup(args = [], options = {}) {
     };
 
     write("");
-    write("Yeknal setup");
-
     if (flags.list) {
+      write("Yeknal setup");
       write("");
       writeDetected();
       write("");
       return result;
     }
 
-    if (!flags.remove && !flags.backups && !flags.restore) {
+    if (connecting) {
+      // Lead with the verdict so the outcome is clear without reading the report.
+      const parts = [`${plural(result.connected.length, "agent")} connected`];
+      if (result.manual.length) parts.push(`${result.manual.length} need${result.manual.length === 1 ? "s" : ""} a manual step`);
+      // One problem can add both a warning and a preserved path, so point to the section instead of counting.
+      if (failures) parts.push("see Needs attention");
+      const verdict = failures ? "finished with problems" : result.connected.length ? "complete" : "finished";
+      write(`Yeknal setup ${verdict}: ${parts.join(", ")}.`);
       write("");
-      writeDetected();
-      write("");
-    }
-
-    if (result.connected.length) {
-      write(`Connected (${result.connected.length})`);
-      write(`  ${result.connected.map((item) => item.label).join(", ")}`);
-      write("  Restart each agent session, then verify one search and one load.");
-      if (result.connected[0] && result.connected[0].command) write(`  CLI: ${result.connected[0].command}`);
+      if (result.connected.length) {
+        write(`Connected (${result.connected.length})`);
+        for (const item of result.connected) {
+          write(`  ${item.label}`);
+          if (agentNotes.has(item.id)) write(`      ${agentNotes.get(item.id)}`);
+        }
+        write("");
+      }
+      if (missing.length) {
+        write(`Not detected: ${missing.map((agent) => agent.label).join(", ")}`);
+        write("");
+      }
+    } else {
+      write("Yeknal setup");
       write("");
     }
 
@@ -326,20 +348,24 @@ async function runSetup(args = [], options = {}) {
     if (result.metadata) {
       const { before, after } = result.metadata;
       const unchanged = before.skillCount === after.skillCount && before.descriptionCharacters === after.descriptionCharacters;
-      write("Skills");
-      if (unchanged) write(`  Catalog skills retained (${after.skillCount} skill file${after.skillCount === 1 ? "" : "s"}, unchanged).`);
-      else {
-        write(`  Skill files: ${before.skillCount} -> ${after.skillCount}`);
-        write(`  Description characters: ${before.descriptionCharacters} -> ${after.descriptionCharacters}`);
+      if (unchanged && !retired.length && !backedUp.length) {
+        write(`Skills: ${plural(after.skillCount, "skill file")} unchanged${flags.keepArchived ? "" : ", no archived skills found"}.`);
+      } else {
+        write("Skills");
+        if (unchanged) write(`  ${plural(after.skillCount, "skill file")} unchanged.`);
+        else {
+          write(`  Skill files: ${before.skillCount} -> ${after.skillCount}`);
+          write(`  Description characters: ${before.descriptionCharacters} -> ${after.descriptionCharacters}`);
+        }
+        if (retired.length) {
+          write(`  Retired ${plural(retired.length, "archived skill")} with a restorable backup:`);
+          for (const item of retired) write(`    ${item.name} (restore ${item.id})`);
+          write("  Restore with: npx yeknal setup --restore all");
+        } else if (!flags.keepArchived) {
+          write("  No archived skills found.");
+        }
+        if (backedUp.length) write(`  Backed up ${plural(backedUp.length, "catalog collection")}.`);
       }
-      if (retired.length) {
-        write(`  Retired ${retired.length} archived skill(s) with a restorable backup:`);
-        for (const item of retired) write(`    ${item.name} (restore ${item.id})`);
-        write("  Restore with: npx yeknal setup --restore all");
-      } else if (!flags.keepArchived) {
-        write("  No archived skills found.");
-      }
-      if (backedUp.length) write(`  Backed up ${backedUp.length} eligible catalog collection(s).`);
       write("");
     }
 
@@ -351,11 +377,13 @@ async function runSetup(args = [], options = {}) {
     }
 
     if (result.manual.length) {
-      write(`Manual connection (${result.manual.length})`);
-      if (result.bootstrapFile) write(`  Bootstrap: ${result.bootstrapFile}`);
+      write(`Manual steps (${result.manual.length})`);
+      if (result.bootstrapFile) write(`  Bootstrap file: ${result.bootstrapFile}`);
       for (const item of result.manual) {
-        write(`  ${item.label}: ${item.reason}`);
-        for (const step of item.steps || []) write(`    - ${step}`);
+        write("");
+        const steps = item.steps || [];
+        write(`  ${item.label}${steps.length ? "" : `: ${item.reason}`}`);
+        steps.forEach((step, index) => write(`    ${index + 1}. ${step}`));
       }
       write("");
     }
@@ -378,13 +406,21 @@ async function runSetup(args = [], options = {}) {
       write("");
     }
 
-    if (notes.length) {
+    if (generalNotes.length) {
       write("Notes");
-      for (const note of notes) write(`  ${note}`);
+      for (const note of generalNotes) write(`  ${note}`);
       write("");
     }
 
-    write("Prepared instruction files do not prove agent behavior. Remote sessions need their own connection.");
+    if (connecting && result.connected.length) {
+      write("Next");
+      write("  1. Restart each connected agent.");
+      write("  2. Ask it to search for and load one skill to confirm it works.");
+      write("  Remote and web sessions need their own connection.");
+      if (result.connected[0].command) write(`  CLI: ${result.connected[0].command}`);
+    } else {
+      write("Prepared instruction files do not prove agent behavior. Remote sessions need their own connection.");
+    }
     return result;
   };
   if (flags.list) return report();
