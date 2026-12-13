@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "c3a8cdeeb39d787ce2fa55616066f0ad96c6ecc0",
-  "version": "2.14.1",
+  "sourceRevision": "933186df29a52eeca971a31dfd95cf332c773bdb",
+  "version": "2.15.0",
   "skills": [
     {
       "name": "yeknal-add-changelog",
@@ -57,7 +57,7 @@
         "yeknal-agent-cost-control",
         "you"
       ],
-      "version": "1f048b0d20824d6628b91fbdb1bd4ecea1e5d397154eff696dbcc9d5a6801c4c",
+      "version": "d07d4f3b10532cd8f9f69748c84e391b8ed9b4e5de586ca5b2ec014d42567e8e",
       "files": [
         {
           "path": "references/measurement.md",
@@ -66,8 +66,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "b6ecf11ac15eeab1674e56dce52d5a079b2b17cd8392215b15e2b4d1e37d32c8",
-          "size": 5493
+          "sha256": "f7c4fda30175bed0d9eff4a9676618a4828b2f76a7bd53fca64a9627b3a73a22",
+          "size": 6347
         }
       ]
     },
@@ -210,7 +210,7 @@
         "works",
         "yeknal-animate"
       ],
-      "version": "2af5208cff25e9049114a17fed0ce8dd620c90a4d2651134334e1937d376adbf",
+      "version": "4b3fd4f4dcf19ffc9c546a250bb39a4a49da4743f562fbd15e3e51a9ab7463d5",
       "files": [
         {
           "path": "RECIPES.md",
@@ -234,13 +234,13 @@
         },
         {
           "path": "references/rendered-video.md",
-          "sha256": "4120e7c2fe8170831a1191e88a95f504949a51b54dd602c244fa5aa16f974959",
-          "size": 12417
+          "sha256": "f304b7178726c03d3e043b54b0947e0d1a2fa0d5a675e539c58ebc35396121eb",
+          "size": 12698
         },
         {
           "path": "SKILL.md",
-          "sha256": "3f989e2e39cd4dc17dcae00164d1c693af19314685d1bb316557303fc45317e0",
-          "size": 16383
+          "sha256": "7167a352b35e0f47fae91efc37d75730d033d2bb2b22aadcdf14afdcc1edffe9",
+          "size": 16786
         }
       ]
     },
@@ -496,6 +496,60 @@
           "path": "SKILL.md",
           "sha256": "57a282c9cac94335737c6eac65ff97625fcbcddde2b0494ba52d6e8552181be7",
           "size": 8189
+        }
+      ]
+    },
+    {
+      "name": "yeknal-code-film",
+      "description": "Build and verify films drawn entirely in code (HTML canvas, three.js, Remotion, HyperFrames or headless Blender) and rendered frame by frame to MP4: a timing file as the master clock, every frame a pure function of time, numbers instead of adjectives, and motion measured rather than judged from stills. Use for animated loops, explainers, mascot films and launch clips made without a video editor.",
+      "keywords": [
+        "code",
+        "film",
+        "fits",
+        "output",
+        "rules",
+        "spend",
+        "this",
+        "where",
+        "workflow",
+        "yeknal-code-film"
+      ],
+      "version": "7071e5e99a231c532eaed4d4b048746b516969a5f9ff245cb7bfa5c8ed9e3b11",
+      "files": [
+        {
+          "path": "references/blender-by-script.md",
+          "sha256": "fdcc19ac19c704fa0381b39c48c450627cd41b3e8adbaf336c65c211cad350fc",
+          "size": 3475
+        },
+        {
+          "path": "references/direction.md",
+          "sha256": "260c43aac7ba4a6ca9c828999e25644058c540a47c09b0c2f3bf2b7bdd777d47",
+          "size": 5345
+        },
+        {
+          "path": "references/motion-qa.md",
+          "sha256": "9e2e1e18e3f8ece063a2c611e4e1d0af7e99750230efa9e68e7b86e782d23267",
+          "size": 5099
+        },
+        {
+          "path": "references/render-pipeline.md",
+          "sha256": "d737f50c3c52e6251d06cc9f5155593b068af3d64b83d990f09b7c20efd9bbb8",
+          "size": 5159
+        },
+        {
+          "path": "scripts/motion-qa.mjs",
+          "sha256": "7e2d19cc17b33763e6546c6dddc4851ad70aee05205ff8f0f162736fe6c998ed",
+          "size": 14460
+        },
+        {
+          "path": "scripts/render-frames.mjs",
+          "sha256": "76ecc4a713a5a4df7b0d983c6604ba1ffcf06845a178f26c1edafae1b60559c8",
+          "size": 9450
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "6e8bf5a30bd569cdb1f2d77eec2eb7574e8344b67c5d31a591252e60778106a2",
+          "size": 6709
         }
       ]
     },
@@ -1809,7 +1863,7 @@
         "verification",
         "yeknal-oil-motion"
       ],
-      "version": "c82c31dab708629e528044053c77cdfff91187c8a9c9ec09c71fe56672bb43a3",
+      "version": "d72fcd193712a130b2d1ab593273e3b0de60ec8c553a05051283ff95800106d0",
       "files": [
         {
           "path": "LICENSE.txt",
@@ -1818,8 +1872,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "5ae33532187dd601c5b4f875a90da867a7f73d2b293059541ce4cbb2950cf0f1",
-          "size": 8422
+          "sha256": "f761fffc29d0c3f469254ef51c8376754813b118bf5d683fa534efa2355fef9a",
+          "size": 10066
         }
       ]
     },
@@ -1834,12 +1888,12 @@
         "workflow",
         "yeknal-orchestration-specialists"
       ],
-      "version": "df324147bac37114e284725fcae4efa2fa1e4134450649ccf29b97a8aca956fb",
+      "version": "bc1c25927f328cf3cffef376995f924b268ab4cd31a99de70a0ed45e8e82e884",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "50ce1724dc40c4f82fc3d391b31e7fec9f7959931560083bf12f4226c327ed19",
-          "size": 1483
+          "sha256": "3603640c74447e22b33838964b31e190679e368410cc914f9814cb5b966bfd41",
+          "size": 2184
         }
       ]
     },
@@ -1978,12 +2032,12 @@
         "visuals",
         "yeknal-pick-ui-library"
       ],
-      "version": "2f36ab1579e768c5d424e5b0328e8dbb5ab2d70f8459a955b4f5f15115f3344b",
+      "version": "f2fd0b96ee582dc78d1f47edece116ec67cb6d7ac776b283600d4fb72a4c4753",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "7cde514a957ebbb1f19b04577843ebefc07e0302cabea153c8e7a9389f8144d3",
-          "size": 16341
+          "sha256": "eb553cb7924bcb269a2ad3cab84c6092fb54cb63c0529ae3e7a4c18a78e88283",
+          "size": 17705
         }
       ]
     },
@@ -2356,7 +2410,7 @@
         "verdict",
         "yeknal-review-animations"
       ],
-      "version": "bd40f36380e4f96d5297e784c7c8b7defb09831cefeca63c89426c7deac2753f",
+      "version": "5d5d3d7de2823ab00e5c8c3b2206b55fd9901b1c4205c7f3092caa1abbf305a1",
       "files": [
         {
           "path": "SKILL.md",
@@ -2365,8 +2419,8 @@
         },
         {
           "path": "STANDARDS.md",
-          "sha256": "1430148d950627a83a2ed530c3b55381bbc6c97382b73b42d67b545260f759e8",
-          "size": 9819
+          "sha256": "a7438a540a430cb89d3f426880bc1119f2b54ee5dfe5e620565988744b74e95d",
+          "size": 10111
         }
       ]
     },
