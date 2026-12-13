@@ -4,7 +4,7 @@ Last updated: 2026-12-13
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
 
-## X post batch 3: code film (2026-12-13, uncommitted)
+## X post batch 3: code film (2026-12-13, published)
 
 Eight posts reviewed. Only two carried usable material: @flxrnc's article "The Fable 5.2 Motion Playbook" and `scrolltide/ai-studio-skill`.
 
@@ -40,10 +40,11 @@ Eight posts reviewed. Only two carried usable material: @flxrnc's article "The F
 - The X upload limits, which are taken from the article.
 - No real film has been made with the skill.
 
-**Pending:**
-- Commit, then run `build-catalog.js` and commit the catalog.
-- `sync-portfolio.js --validate`, which refuses before that commit.
-- Push, CI, portfolio sync, and optionally an npm release.
+**Published.**
+- Commits: skills `70c53f8`, bump `933186d`, repin `d9346a5`. Validation workflow green on `d9346a5`.
+- `yeknal@2.15.0` was published from the local authenticated client, shasum `658d727ccdc40d00f3b84e041b09c44026a83b3c`, and the registry `latest` is confirmed.
+- End to end from the registry, in a fresh git folder: `npx yeknal@2.15.0 profiles` reports design 25, and `skills --project --skills code-film` installed all 7 files.
+- Portfolio synced in `7365238` (added `code-film`, 6 changed). The Pages deploy passed. Live `/skills/`, `/skills/code-film/` and `files.json` were checked cache-busted at pin `933186d`; the new page returned 404 for about a minute after the deploy, then 200.
 
 ## Reference match loop, first real run (2026-12-07)
 
