@@ -21,6 +21,10 @@ const { spawnSync } = require("node:child_process");
 
 const CLI = path.resolve(__dirname, "../yeknal-cli/bin/yeknal.js");
 const CLI_ROOT = path.resolve(__dirname, "../yeknal-cli");
+// The default sync installs the core profile, so read it rather than hardcode
+// names that move when a skill changes profile.
+const CORE_SKILLS = JSON.parse(fs.readFileSync(path.join(CLI_ROOT, "profiles.json"), "utf8"))
+  .core.skills.map((name) => `yeknal-${name}`);
 const ENV_VARS = [
   "YEKNAL_GEMINI_PARENT",
   "YEKNAL_CODEX_PARENT",
@@ -86,9 +90,8 @@ async function scenarioDefaultSync(root) {
   assert.ok(!fs.existsSync(path.join(skills, BRAINSTORM)), "archived folder must be removed");
 
   const managed = await installed(skills);
-  for (const expected of ["yeknal-git", "yeknal-implement", "yeknal-ui-quality-baseline"]) {
-    assert.ok(managed.includes(expected), `missing ${expected}: ${managed.join(", ")}`);
-  }
+  const absent = CORE_SKILLS.filter((expected) => !managed.includes(expected));
+  assert.deepEqual(absent, [], `missing core skills: ${absent.join(", ")}; installed: ${managed.join(", ")}`);
   return `installed ${managed.length} managed folders, archived folder pruned, personal folder kept`;
 }
 

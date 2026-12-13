@@ -10,7 +10,7 @@ HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag si
 
 **Published.** `yeknal@2.15.1` from the local authenticated client, shasum `5a3b81d0e5bb695796add5f343b8a65effe0b4c7`, registry `latest` confirmed. Checks before publishing: CLI tests 50/50, `catalog:check`, pack dry run (15 files). End to end from the registry: `npx yeknal@2.15.1 setup` in an isolated `YEKNAL_HOME` printed the new layout. Portfolio not resynced; no skill changed.
 
-**Known, pre-existing:** `tools/verify-archived-cleanup.js` fails its "default sync" scenario (`yeknal-git` missing the `yeknal-*` skills) with or without this change.
+**Fixed after release:** `tools/verify-archived-cleanup.js` "default sync" still expected `yeknal-git` from a plain `skills` run, although `9f3d3a6` moved `git` to the `process` profile. The scenario now reads the core list from `profiles.json` and requires all of it; all six scenarios pass. CLI behavior was correct and unchanged.
 
 ## X post batch 3: code film (2026-12-13, published)
 
