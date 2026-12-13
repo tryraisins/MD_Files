@@ -27,6 +27,8 @@ Choose this pipeline only when the visual change cannot be represented cleanly w
 
 Do not use generated video to imitate a simple fade, drawer, number tween, accordion, or navigation transition. It adds weight, latency, and art-direction risk without improving meaning.
 
+Give a page one scroll moment. One scrubbed stage carries the page, and the sections around it use quiet reveals. Two heavy stages can share a page only with ordinary sections between them, and never in the same viewport.
+
 ## Concept contract
 
 Before generation or implementation, record:
@@ -106,6 +108,17 @@ Test inside the real page, not only in an isolated demo:
 - keyboard/touch alternatives and `prefers-reduced-motion` fallback;
 - cleanup of animation frames, event listeners, observers, video decoders, and WebGL resources;
 - no layout shift, inaccessible overlay, or interaction lock while media initializes.
+
+For a scroll-driven stage, capture screenshots at fixed points down the whole page (0, 10, 20 … 100% of the scrollable height), on a desktop viewport and a phone viewport, and look at every one. A page can be perfect at the top and broken three screens down. At each checkpoint ask:
+
+- **Did anything change since the last checkpoint?** Two identical neighbours inside a pinned stage mean the stage is stuck: it is not pinning, the loop is not running, or the frames did not load. Compare the captures by pixels, not by eye.
+- **Is the subject in frame on the phone?** That is what the portrait crop and focal point are for.
+- **Can every line over the media be read**, at both widths, unclipped by the pinned box?
+- **Do the holds hold?** Where copy belongs to a beat, at least one checkpoint should catch it fully in. If none does, add checkpoints inside that window.
+- **Does the stage hand off cleanly** to the next section, with no blank band, seam or colour jump?
+- **With reduced motion**, is every block visible, with nothing waiting on an entrance that never runs?
+
+Repeat the captures after fixes. Never report a visual check that was not done; say when screenshots were unavailable. The checkpoint method is adapted from [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) (MIT for the skill text and scripts; its bundled site builds are under separate terms and are not used here).
 
 Report generated-media review separately from runtime verification. A successful encode does not prove subject continuity, and a smooth desktop demo does not prove mobile memory safety.
 

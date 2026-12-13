@@ -2,6 +2,20 @@
   "schemaVersion": "1.0.0",
   "cases": [
     {
+      "id": "code-film-render-and-qa",
+      "prompt": "Make an 8 second looping three.js animation of our mascot hopping on the beat, render it to MP4 for X, and make sure it doesn't freeze or stutter at the loop.",
+      "primary": "yeknal-code-film",
+      "secondary": [
+        "yeknal-animate",
+        "yeknal-free-assets"
+      ],
+      "mustNotLead": [
+        "yeknal-oil-motion",
+        "yeknal-product-scenes"
+      ],
+      "rationale": "A rendered film drawn in code needs the frame contract and measured motion QA, not scroll-scrubbed media or a single faux product still."
+    },
+    {
       "id": "free-asset-sourcing",
       "prompt": "Find free public-domain or CC0 images and 3D textures for this landing page scene, nothing behind a sign-up, and tell me what credit each one needs.",
       "primary": "yeknal-free-assets",

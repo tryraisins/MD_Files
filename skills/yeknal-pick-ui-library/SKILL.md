@@ -150,7 +150,7 @@ All MIT. Each is headless or unstyled enough to take the product's tokens; style
 
 ### Programmatic video and 3D scenes
 
-For rendered clips, explainers and launch films. Shot direction and scene craft live in `yeknal-product-scenes` and `yeknal-animate`; this table only picks the tool.
+For rendered clips, explainers and launch films. Shot direction and scene craft live in `yeknal-product-scenes` and `yeknal-animate`, and building and checking a film drawn in code lives in `yeknal-code-film`; this table only picks the tool.
 
 | Task | Tool |
 | --- | --- |
@@ -159,7 +159,14 @@ For rendered clips, explainers and launch films. Shot direction and scene craft 
 | Code-defined animation with a timeline editor | [Motion Canvas](https://motioncanvas.io) (MIT). Check recent releases before adopting; upstream activity has slowed |
 | Mathematical and technical explainers | [Manim Community](https://www.manim.community) (MIT, Python) |
 | Encoding, trimming, concatenating and packaging the final file | [FFmpeg](https://ffmpeg.org). LGPL or GPL depending on the build's enabled codecs; invoke it as a tool rather than linking it into shipped code |
-| An agent building or editing a Blender scene | [Blender MCP](https://github.com/ahujasid/blender-mcp) (GPL-3.0, a local tool, not shipped code). Its `execute_blender_code` tool runs arbitrary Python inside Blender: work on a copy of the `.blend` file and read any generated script before running it. Prefer `uvx mcp-for-blender setup` over piping a remote install script into a shell |
+| An agent building or editing a Blender scene | [Blender MCP](https://github.com/ahujasid/blender-mcp) (GPL-3.0, a local tool, not shipped code). Its `execute_blender_code` tool runs arbitrary Python inside Blender: work on a copy of the `.blend` file and read any generated script before running it. Prefer `uvx mcp-for-blender setup` over piping a remote install script into a shell. It sends a minimal anonymous usage record unless `DISABLE_TELEMETRY=true` is set in its MCP config |
+| Plain HTML, canvas or three.js film rendered frame by frame | `yeknal-code-film`'s `render-frames.mjs` (Playwright and FFmpeg, no framework) |
+| A character or prop built by script, no live Blender session | Blender run headless (`blender -b --factory-startup -P script.py`), exported as GLB; see `yeknal-code-film`. [blender-skills](https://github.com/EL4CTEO/blender-skills) (MIT) adds agent skills for Blender 5.2 LTS and 5.3 scripting |
+| Reading, writing or converting video inside the browser | [Mediabunny](https://github.com/Vanilagy/mediabunny) (MPL-2.0), no FFmpeg build needed |
+| Beat grid from a music track | [librosa](https://github.com/librosa/librosa) (ISC, Python) |
+| Captions with word timings from a voiceover | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT), runs locally |
+| Rebuilding a reference motion clip as editable SVG and GSAP | [motion2code](https://github.com/lovisdotio/motion2code) (MIT agent skill), checked frame by frame against the source |
+| Letting an agent watch a video file | [claude-video](https://github.com/bradautomates/claude-video) (MIT). Use its local transcription; its hosted transcription options need API keys |
 
 ### State & styling
 

@@ -1,8 +1,49 @@
 # Project Handoff
 
-Last updated: 2026-12-07
+Last updated: 2026-12-13
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
+
+## X post batch 3: code film (2026-12-13, uncommitted)
+
+Eight posts reviewed. Only two carried usable material: @flxrnc's article "The Fable 5.2 Motion Playbook" and `scrolltide/ai-studio-skill`.
+
+**Added:** `yeknal-code-film`, a design-profile skill (design 24 → 25, published 60 → 61). It covers:
+- `timing.json` as the master clock and the `renderAt(t)` / `__ready` / `?render=1` page contract;
+- references `direction.md`, `render-pipeline.md`, `motion-qa.md` and `blender-by-script.md`;
+- two zero-dependency scripts written for this catalog: `scripts/render-frames.mjs` (Playwright from the project, frames 0 to N−1 into H.264 yuv420p faststart, `--seek` determinism check, sub-frame motion blur, `--audio`) and `scripts/motion-qa.mjs` (freezedetect, a per-second motion graph, loop seam including a frame-N copy, hero width by colour, EBU R128 loudness and true peak, delivery format).
+
+**Extended:**
+- `yeknal-agent-cost-control`: effort by stage, and pinning the model in scripts.
+- `yeknal-orchestration-specialists`: different briefs per worker, reviewer is not the builder, numeric limits, a short rulebook.
+- `yeknal-animate` and `yeknal-review-animations`: values from elapsed time, never per-frame increments.
+- `yeknal-oil-motion`: scroll checkpoint screenshots and one scroll moment per page.
+- `yeknal-pick-ui-library`: Mediabunny (MPL-2.0), librosa (ISC), faster-whisper (MIT), motion2code (MIT), claude-video (MIT), blender-skills (MIT), headless Blender, and the Blender MCP telemetry note.
+- `rendered-video.md` now hands off to the new skill.
+
+**Not merged.** The article's easing and spring table was kept out of `yeknal-animate`, whose own curve and spring tables are authoritative; it lives in `code-film/references/direction.md` for films only.
+
+**Rejected:**
+- maxxmalist, finnardley and publikphigor kits: all three unlock only after following on X, and maxxmalist's kit produces fake UGC testimonials.
+- tryahdd and youtubepriest01: video only.
+- Real-ESRGAN and Finn's Blender zip: already rejected in batch 2.
+- Remotion skills: no license.
+- Scrolltide's bundled builds: no redistribution.
+
+**Verified:**
+- E2E: 31/31 cases against fixture films (deterministic, random, stateful, frozen, non-looping, frame-N, WebGL, missing `__ready`/`renderAt`, no Playwright, failing ffmpeg, loud and normalized audio, yuv444/non-faststart), run with `playwright-core` 1.66 and installed Chrome (`--channel chrome`), ffmpeg 9.1. The harness (`run-e2e.sh`, `pages/`, `FAILURE-MODES.md`) lives only in the session scratchpad, so treat it as gone.
+- The librosa snippet was run on a 120 BPM click track: it reported 117.5 BPM, now documented.
+- Repository checks: skills-ref 61/61, `audit-skills.ps1` 0/0, link audit, routing 63 cases, cross-references 7/7, CLI tests 50/50, `catalog:check`, `git diff --check`.
+
+**Unverified:**
+- The Blender snippets (no Blender on this machine).
+- The X upload limits, which are taken from the article.
+- No real film has been made with the skill.
+
+**Pending:**
+- Commit, then run `build-catalog.js` and commit the catalog.
+- `sync-portfolio.js --validate`, which refuses before that commit.
+- Push, CI, portfolio sync, and optionally an npm release.
 
 ## Reference match loop, first real run (2026-12-07)
 

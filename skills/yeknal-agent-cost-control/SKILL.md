@@ -67,6 +67,8 @@ A fall in reported problems is ambiguous: either noise removed or findings lost.
 
 Effort is not a cost dial to turn down by default. In [one published review pipeline](https://blog.cloudflare.com/obsessive-inference-optimization/), high effort on one reviewer cost 61% more per run and posted more real findings, so it was kept, while medium effort on the same reviewer lost real findings. That team cut cost per review from $2.43 to $0.77. Treat it as a shape, not a target: the transferable part is the method below, and their saving came from a cache that was already cold, which returns nothing on a warm setup.
 
+Effort can follow the stage of the work instead of being one setting for the whole session. Planning, storyboards, stills and review notes rarely need the level that a long unattended build does. Work at the lower level, raise it in the same conversation just before the build, and lower it again afterwards, so the context stays in one session. The top level is not automatically the best: in one [reported comparison](https://x.com/flxrnc/status/2120207374250049675) the highest setting spent its whole thinking budget on a drawing task and returned no image, while a lower one produced the best result. Treat that as a reason to A/B the top level, not as a rule against it. In scripts and headless runs, name the model and effort on every command. A script that inherits the interactive session's model can spend on the expensive one without asking.
+
 ## Failure modes
 
 | Symptom | Likely cause | Check |

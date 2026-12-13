@@ -98,6 +98,8 @@ Ideas from Kit Langton's public advice on making videos with AI (December 2026),
 
 Requirements: Node 20 or newer, and a render that downloads a browser on first run. Budget render time honestly; a 60-second 1080p render is minutes, not seconds, and it is not something to run on every save.
 
+For a film drawn in plain HTML, canvas, three.js or headless Blender and rendered frame by frame, `yeknal-code-film` owns the build: the timing file as master clock, the `renderAt(t)` contract, the frame renderer, and measured motion QA (freezes, loop seam, hero size, loudness).
+
 ## Authoring rules
 
 - **Frame-based, not CSS-based.** Every value is a function of the frame number. CSS transitions do not render deterministically and will drift between renders.

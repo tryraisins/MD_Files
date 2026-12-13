@@ -120,6 +120,7 @@ Slow where the user is deciding, fast where the system responds.
   <motion.div animate={{ x: 100 }} />                          // drops frames under load
   <motion.div animate={{ transform: "translateX(100px)" }} />  // hardware accelerated
   ```
+- **Frame-rate-independent loops.** In a hand-written rAF, canvas or WebGL loop, flag `value += step` per callback: it runs at double speed on 120Hz and slows when frames drop. Values come from elapsed time (`value = f(t)`), and an endless loop wraps `t % duration` with no jump at the seam.
 - **CSS animations beat JS under load** — they run off the main thread; rAF-based animations stutter while the browser loads/scripts/paints. Use CSS for predetermined motion, JS for dynamic/interruptible.
 - **WAAPI** gives JS control with CSS performance (hardware-accelerated, interruptible, no library):
   ```js

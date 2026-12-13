@@ -1059,6 +1059,34 @@
         "yeknal-ui-quality-baseline"
       ]
     },
+    "yeknal-code-film": {
+      "title": "Code film",
+      "purpose": "Builds films drawn entirely in code, from canvas and three.js to headless Blender, renders them frame by frame to MP4, and measures the result for freezes, loop seams, hero size and loudness instead of trusting stills.",
+      "tasks": [
+        "motion"
+      ],
+      "whenToUse": [
+        "You want an animated loop, explainer or mascot film made without a video editor.",
+        "A generated animation looks right in stills but freezes, stutters or drifts when it plays.",
+        "A clip needs to be exported for X with the right encoding and loudness."
+      ],
+      "avoid": "For deciding whether a video should exist and how to pace it, start with Web animation's rendered-video guidance. For a single faux product still, use Product scenes.",
+      "requirements": "Rendering needs Playwright and ffmpeg. Blender is optional.",
+      "example": {
+        "ask": "Render this three.js mascot loop to MP4 for X and prove it doesn't freeze or stutter at the seam.",
+        "outcome": "It checks that any frame renders the same cold, renders frames 0 to N-1 into an H.264 file, and reports freezes, the loop seam, the mascot's smallest width and loudness as numbers."
+      },
+      "attribution": {
+        "credit": "Written for this catalog. Method adapted, in our own words, from @flxrnc's public article The Fable 5.2 Motion Playbook.",
+        "license": null,
+        "sourceUrl": "https://x.com/flxrnc/status/2120207374250049675"
+      },
+      "related": [
+        "yeknal-animate",
+        "yeknal-product-scenes",
+        "yeknal-free-assets"
+      ]
+    },
     "yeknal-product-scenes": {
       "title": "Product scenes",
       "purpose": "Builds authored faux product UI for marketing and social surfaces, such as hero stills, feature cards, cursor demos and bento grids, derived from the real product and labelled so a picture is never mistaken for a live screenshot.",

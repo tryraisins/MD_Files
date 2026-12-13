@@ -23,3 +23,7 @@ Keep multi-agent and tool-using work bounded, observable, and easy to hand off. 
 - Treat an agent's claim as unverified until you inspect the artifact and run the check yourself.
 - Avoid parallel edits to the same files; if overlap is unavoidable, name one integrator and serialize the final patch.
 - Keep prompts and tool schemas deterministic enough to reproduce failures.
+- Give parallel workers different briefs, not one brief with different names. Teams sent the same brief converge on the same output.
+- The worker that built an artifact does not review it. The reviewer gets a fresh context, tries to break the work, and reports numbers. A reviewer scored on a fixed sample will optimise for that sample, so vary what it is shown.
+- Write limits as numbers: "at most 2 render processes", "at most 3 revisions per item, then the owner decides". Unnumbered limits are read loosely, and parallel runs multiply.
+- Keep the shared rulebook short. A rule stays while it prevents a real failure. When throughput falls as the rules grow, prune the rules before adding workers.

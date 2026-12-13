@@ -159,6 +159,7 @@ If a spring must read as heavy, do not raise `mass` alone. Add a small overshoot
 - **Exit the way it entered.** A toast that slides in from the bottom leaves through the bottom. Symmetric paths are what make swipe-to-dismiss feel obvious.
 - **Asymmetric timing where the user is deciding.** Slow on the deliberate phase (a hold-to-confirm press: 2s linear), snappy on the system response (release: 200ms ease-out).
 - **Stagger a group instead of firing it at once** — 30–80ms between siblings on a list or grid entrance.
+- **A hand-written loop computes from elapsed time, not per frame.** In a `requestAnimationFrame`, canvas or WebGL loop, derive each value from the timestamp (`x = f(t)`) instead of adding a step per callback (`x += 4`). A per-frame step runs twice as fast on a 120Hz screen and slows down when frames drop. A loop that never ends wraps time (`t % duration`) and has its last frame flow into its first.
 
 ### 7. Reduced motion and pointer gating
 
