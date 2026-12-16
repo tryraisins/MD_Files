@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "ef725700df135ed220cec7ae46d0f582e0a7f9f6",
+  "sourceRevision": "d12dfa4d0d50907c5c9e329806833b5fc685719e",
   "version": "2.15.2",
   "skills": [
     {
@@ -991,7 +991,7 @@
     },
     {
       "name": "yeknal-frontend-design",
-      "description": "Set a distinctive visual direction for new or heavily reshaped UI, from product screens to landing pages, portfolios and showcase art direction. Use for typography, composition, palette, interface copy, and anti-generic design. For an existing product use `yeknal-redesign-existing-projects`.",
+      "description": "Set a distinctive visual direction for new or heavily reshaped UI, from product screens to landing and launch pages, portfolios, and art-directed showcase or editorial work. Use for typography, composition, palette, interface copy, and anti-generic design. For an existing product use `yeknal-redesign-existing-projects`.",
       "keywords": [
         "and",
         "build",
@@ -1022,7 +1022,7 @@
         "writing",
         "yeknal-frontend-design"
       ],
-      "version": "bb173e867b1fd9e4b7a58700b77394711b1aefd59f0f9ab9dfa5846a1a6d79a3",
+      "version": "95837e762d61704cbae90c44e0f983bdd5168a050b7e093f45b0642ad30c51cf",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -1061,8 +1061,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "3e4b156b0aab6219456ffcabc4f799b682289b0e9af2e1e3685c12224d9e272d",
-          "size": 10428
+          "sha256": "9d0002a83ea50e10475ae904240491082ebdbed0599e7881cfbb3510ce33aae8",
+          "size": 10457
         }
       ]
     },
