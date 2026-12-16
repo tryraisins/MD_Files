@@ -1,6 +1,6 @@
 ---
 name: yeknal-frontend-design
-description: Set a distinctive visual direction for new or heavily reshaped UI, from product screens to landing pages, portfolios and showcase art direction. Use for typography, composition, palette, interface copy, and anti-generic design. For an existing product use `yeknal-redesign-existing-projects`.
+description: Set a distinctive visual direction for new or heavily reshaped UI, from product screens to landing and launch pages, portfolios, and art-directed showcase or editorial work. Use for typography, composition, palette, interface copy, and anti-generic design. For an existing product use `yeknal-redesign-existing-projects`.
 license: Apache-2.0
 metadata:
   source: https://github.com/anthropics/skills/tree/main/skills/frontend-design
