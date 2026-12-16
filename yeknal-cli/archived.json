@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "99c1b149ec37a757ff0749727cb5edb2499ee8d3",
+  "sourceRevision": "ef725700df135ed220cec7ae46d0f582e0a7f9f6",
   "skills": [
     "yeknal-animation-vocabulary",
     "yeknal-ask-sonner",
     "yeknal-aspnet-core",
     "yeknal-brainstorm",
     "yeknal-chatgpt-apps",
+    "yeknal-design-taste-frontend",
     "yeknal-design-taste-frontend-v1",
     "yeknal-develop-web-game",
     "yeknal-doc",
@@ -14,6 +15,7 @@
     "yeknal-figma-implement-design",
     "yeknal-full-output-enforcement",
     "yeknal-gpt-taste",
+    "yeknal-high-end-visual-design",
     "yeknal-i-have-adhd",
     "yeknal-image-to-code",
     "yeknal-imagegen",

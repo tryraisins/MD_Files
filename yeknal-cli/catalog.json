@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "99c1b149ec37a757ff0749727cb5edb2499ee8d3",
+  "sourceRevision": "ef725700df135ed220cec7ae46d0f582e0a7f9f6",
   "version": "2.15.2",
   "skills": [
     {
@@ -853,63 +853,6 @@
       ]
     },
     {
-      "name": "yeknal-design-taste-frontend",
-      "description": "Design and build expressive landing pages, portfolios, and marketing interfaces from product evidence instead of reusable AI recipes, including showcase-level art direction. For an existing product use `yeknal-redesign-existing-projects`.",
-      "keywords": [
-        "before",
-        "choose",
-        "complete",
-        "compose",
-        "composition",
-        "design",
-        "designing",
-        "discipline",
-        "evidence",
-        "for",
-        "frontend",
-        "implementation",
-        "information",
-        "motion",
-        "page",
-        "plan",
-        "pre-flight",
-        "product",
-        "read",
-        "references",
-        "rendered",
-        "responsive",
-        "system",
-        "taste",
-        "the",
-        "transformation",
-        "use",
-        "yeknal-design-taste-frontend"
-      ],
-      "version": "57afd420ea26d4f736964eb1e54fd9fb8688b19c1b648226d588b7e181aa98f0",
-      "files": [
-        {
-          "path": "LICENSE.txt",
-          "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
-          "size": 1065
-        },
-        {
-          "path": "references/dials-and-arsenal.md",
-          "sha256": "528dfaba52d98475b1e19a831c8fc543fee854b55214c1a78fdaa53374d9eaa0",
-          "size": 7252
-        },
-        {
-          "path": "references/patterns-redesign-and-sources.md",
-          "sha256": "f3e205d926dd0919c5514e326567f47505a9ce0da9826427b86b2d0a5a66ba97",
-          "size": 6509
-        },
-        {
-          "path": "SKILL.md",
-          "sha256": "8fec5fe0784c07986c8a47bef9e237f61397c22928419ebe95af1226bcf0ace7",
-          "size": 7719
-        }
-      ]
-    },
-    {
       "name": "yeknal-domain-modeling",
       "description": "Clarify a project's domain concepts and record resolved terminology in a glossary or durable decisions in an ADR. Use when terms, relationships, or system boundaries are ambiguous.",
       "keywords": [
@@ -1048,12 +991,14 @@
     },
     {
       "name": "yeknal-frontend-design",
-      "description": "Create distinctive visual direction for new or substantially reshaped UI. Use for typography, composition, palette, interface copy, and anti-generic frontend design.",
+      "description": "Set a distinctive visual direction for new or heavily reshaped UI, from product screens to landing pages, portfolios and showcase art direction. Use for typography, composition, palette, interface copy, and anti-generic design. For an existing product use `yeknal-redesign-existing-projects`.",
       "keywords": [
         "and",
         "build",
+        "choose",
         "critique",
         "defaults",
+        "depth",
         "design",
         "final",
         "floor",
@@ -1077,7 +1022,7 @@
         "writing",
         "yeknal-frontend-design"
       ],
-      "version": "dfda5048487118fbcf7efb818070fa3e1ff07c4f12d1a9aa75cc97f1e56f6d5c",
+      "version": "bb173e867b1fd9e4b7a58700b77394711b1aefd59f0f9ab9dfa5846a1a6d79a3",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -1085,14 +1030,39 @@
           "size": 326
         },
         {
+          "path": "LICENSE-taste-skill.txt",
+          "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+          "size": 1065
+        },
+        {
           "path": "LICENSE.txt",
           "sha256": "b87a529a13d5294f97bb847936a82f39e4f8adae2425a3a5fb5f1a7b75d43e6a",
           "size": 10775
         },
         {
+          "path": "references/advanced-techniques.md",
+          "sha256": "32a84a5860d08ed649c87221e0a7b04ff8d0f61f34f8c1a740f8080874d047f1",
+          "size": 6715
+        },
+        {
+          "path": "references/dials-and-arsenal.md",
+          "sha256": "5b4372fd3fa50b4fbf2b0c1af11c0216793534e701ff98da5f305e817b469728",
+          "size": 7270
+        },
+        {
+          "path": "references/marketing-pages.md",
+          "sha256": "99f3d1a68ef50640cc37ffbd38add729d412d10fdb8061ce7a79c82335f12af3",
+          "size": 4943
+        },
+        {
+          "path": "references/showcase-direction.md",
+          "sha256": "c6a2e002801821c044a143c64cd4712db660a2e45b139b2e0a7042ee5e96782c",
+          "size": 4053
+        },
+        {
           "path": "SKILL.md",
-          "sha256": "3f655c86337639283b0b6bd234b3df2db5ac69aa0159c4332924e1c252d6d620",
-          "size": 8021
+          "sha256": "3e4b156b0aab6219456ffcabc4f799b682289b0e9af2e1e3685c12224d9e272d",
+          "size": 10428
         }
       ]
     },
@@ -1244,48 +1214,6 @@
           "path": "SKILL.md",
           "sha256": "38161f9727d6399b886dcde82c1b1edea20cd15f08b266f02cbf3c37ace14ae8",
           "size": 998
-        }
-      ]
-    },
-    {
-      "name": "yeknal-high-end-visual-design",
-      "description": "Create premium, art-directed web interfaces with a product-specific visual thesis, expressive type, deliberate composition, material, imagery, and motion. Use only for showcase-level or agency-style briefs.",
-      "keywords": [
-        "art",
-        "board",
-        "build",
-        "choreograph",
-        "compose",
-        "critique",
-        "design",
-        "direction",
-        "discipline",
-        "experience",
-        "final",
-        "ground",
-        "high-end",
-        "implementation",
-        "mood",
-        "motion",
-        "not",
-        "responsive",
-        "system",
-        "the",
-        "visual",
-        "whole",
-        "yeknal-high-end-visual-design"
-      ],
-      "version": "ba8586138e076bfed55b0e3aa05a00929578b4c65d954681d0dd35c40cbb73db",
-      "files": [
-        {
-          "path": "LICENSE.txt",
-          "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
-          "size": 1065
-        },
-        {
-          "path": "SKILL.md",
-          "sha256": "dc5296d8e434caf2ed2b0f25f6f51830fe63f8c9bf4e9f98f0949e0d3f4e53bc",
-          "size": 6169
         }
       ]
     },
@@ -2173,7 +2101,7 @@
         "verify",
         "yeknal-product-scenes"
       ],
-      "version": "0686f54c656fdd6419fb84be37112bb1f9cdf18bd4c11e392d7be346b82c96c9",
+      "version": "c33cf83886732985489581ee35498cc712a382184d0cf92fb04e57954b1d9213",
       "files": [
         {
           "path": "references/scene-composition.md",
@@ -2187,8 +2115,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "1e0a90471fed9b52a96d7ce1e7c9d3f6639ddd80a6b8b351e6ce69c45944dd5d",
-          "size": 10418
+          "sha256": "4dcb2d13f33e2653a7af2df6c97799dcfcaf34dbd2ea982ac28bb0f0c2583c89",
+          "size": 10447
         }
       ]
     },
