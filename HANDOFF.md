@@ -4,7 +4,11 @@ Last updated: 2026-12-16
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
 
-## Visual-direction merge: three skills into `yeknal-frontend-design` (2026-12-16, catalog and portfolio published; npm not released)
+## Release 2.15.3: profiles without the merged design skills (2026-12-16, published)
+
+**Published.** `yeknal@2.15.3` (bump `fdef0d2`, repin `b6177eb`, CI "Validate skills and CLI" green) from the local authenticated client, shasum `185269c8165f28d61e8f244df51f35c482c97b7d`, registry `latest` confirmed (it took about two minutes to appear after publishing). The only shipped change is `profiles.json`: `design` 25 → 23. Checks before publishing: CLI tests 50/50, `catalog:check`, pack dry run (15 files), `sync-portfolio --validate`. End to end from the registry in a fresh git folder with an isolated `YEKNAL_HOME`: `npx yeknal@2.15.3 profiles` reports core 15 and design 23; `skills design --project` and `skills core --project --add` exited 0 with no `no longer published` skip line, installed 38 skill folders with neither old name, and installed `yeknal-frontend-design` with all four references, `LICENSE.txt` and `LICENSE-taste-skill.txt`. Portfolio resynced to pin `fdef0d2` in `7960317`; the Pages deploy passed.
+
+## Visual-direction merge: three skills into `yeknal-frontend-design` (2026-12-16, published)
 
 **Why:** `yeknal-frontend-design`, `yeknal-design-taste-frontend` and `yeknal-high-end-visual-design` each asked for the same thesis, signature and three-rejection plan, and disagreed about who owned showcase work.
 
@@ -17,7 +21,7 @@ HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag si
 **Search ranking** (the CLI's lexical scorer replayed over catalog entries only; the scratchpad script is gone): `frontend-design` ranks first for landing-page, pricing-page, dashboard-direction and editorial prompts, and second for "premium high-end visual design for a portfolio site". For "art-direct the launch page ... like a magazine feature" it went from 54th before the merge to 7th; `launch-readiness` and `product-scenes` win on the word "launch", which is acceptable lexical noise. It does not take the launch-readiness or product-scene prompts.
 
 **Open:**
-- npm `yeknal@2.15.2` still lists both old names in its `design` profile, so `npx yeknal skills design` prints a `[skip] ... no longer published` line until a patch release ships the new `profiles.json`.
+- Resolved by 2.15.3: npm `yeknal@2.15.2` still listed both old names in its `design` profile.
 - This machine's installed agent skills still hold the old `frontend-design`, `design-taste-frontend` and `high-end-visual-design` (CLI search shows them as `installed` and ranks them over the catalog). `npx yeknal setup` would update them and retire the archived two with backups.
 - Not reviewed for merging yet: `industrial-brutalist-ui` and `minimalist-ui` as presets under a direction skill.
 
