@@ -1,8 +1,23 @@
 # Project Handoff
 
-Last updated: 2026-12-13
+Last updated: 2026-12-16
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
+
+## Flow teardown for design reference research (2026-12-16, published)
+
+**Source:** an X post launching Inspicado, an MCP of real app screens, and a reply pointing to Uiland. Both are account-gated: Uiland's MCP answers "Connect your UILand account", and Inspicado's own thread counts signups (its site did not answer from this network). The Appllama MCP needs the paid Pro plan. None is vendored.
+
+**Added** in `99c1b14`:
+- `capture.mjs --steps <flow.json>` walks a public flow at 390 and 1440. It writes `shots/<width>/<NN>-<name>.png` and a manifest per step, and stops a width at the first password, one-time-code, payment or bot-check wall. It refuses to type into those fields, and `only` limits a step to some widths. Exit codes: 0 done or walled, 1 step failed (keeps a `-failed` capture), 2 invalid steps file before any browser starts.
+- `yeknal-design-reference-research/references/flow-teardown.md`, linked from `SKILL.md`, `pattern-atlas.md` and the design-eval README.
+- The Appllama row in `source-atlas.md` is corrected (MCP is paid; app-design skill is MIT and free), and a flow-teardown row lists the gated libraries checked.
+
+**Verified:** 8 live scenarios with expected exits: a Wikipedia search flow at both widths, a GitHub password wall, a missing target, a refused password fill, an unreachable start URL, two invalid files, and the unchanged single-URL mode. The runs caught two defects, both fixed before commit: the URL was read before a click- or Enter-triggered navigation finished, and phone layouts that hide controls needed per-width steps. Repository checks: skill audit 61/0/0, link audit 0 unresolved, routing 63 cases, cross-references 7/7, CLI tests 50/50, `catalog:check`, `sync-portfolio --validate`. Run artifacts and `run-all.sh` live only in the session scratchpad; treat them as gone.
+
+**Published:** repin `35b7a11`, CI "Validate skills and CLI" green. Portfolio synced in `05887f9` (only `design-reference-research` changed); the Pages deploy passed and `gh-pages` `files.json` lists `flow-teardown` at pin `99c1b14`. `yeknal update` then `load yeknal-design-reference-research` returned revision `99c1b14` from the remote catalog with the new reference. No npm release: the CLI reads the catalog from `main`. **Unverified:** the payment and bot-check stops on a live site (not reached on purpose), and the live `tryraisins.dev` page, which did not answer from this network.
+
+**Review notes, not acted on:** `frontend-design`, `design-taste-frontend` and `high-end-visual-design` repeat the same thesis/signature/rejection plan and disagree on who owns showcase work; `industrial-brutalist-ui` and `minimalist-ui` are style presets that could become references under a direction skill.
 
 ## Release 2.15.2: archived-cleanup check in CI and POSIX restore fix (2026-12-13, published)
 
