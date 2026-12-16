@@ -1,4 +1,6 @@
-# Technique and source reference
+# Advanced techniques and sources
+
+Adapted from [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) at commit `ce26fc25c0e5e8cab638f883de62d9a86ee5e45b` (MIT). Licence: [../LICENSE-taste-skill.txt](../LICENSE-taste-skill.txt).
 
 Load only the section needed for a technique already justified by the main skill. These patterns are options, not a page recipe. Confirm current library APIs and upstream documentation before implementation.
 

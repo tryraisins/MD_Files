@@ -56,14 +56,15 @@
     {
       "id": "new-distinctive-landing-page",
       "prompt": "Build a distinctive new landing page from this product brief.",
-      "primary": "yeknal-design-taste-frontend",
+      "primary": "yeknal-frontend-design",
       "secondary": [
         "yeknal-ui-quality-baseline"
       ],
       "mustNotLead": [
-        "yeknal-frontend-design"
+        "yeknal-redesign-existing-projects",
+        "yeknal-product-scenes"
       ],
-      "rationale": "The detailed local design system outranks the generic frontend design entry point."
+      "rationale": "A new page needs visual direction at the marketing-page depth; there is no existing product to calibrate and no faux product still to author."
     },
     {
       "id": "reference-led-design-research",
@@ -701,8 +702,7 @@
         "yeknal-ui-quality-baseline"
       ],
       "mustNotLead": [
-        "yeknal-frontend-design",
-        "yeknal-design-taste-frontend"
+        "yeknal-frontend-design"
       ],
       "rationale": "Deciding whether change is justified at all is the calibration step, and a good screen must be allowed to stay as it is."
     },
@@ -724,9 +724,23 @@
       "primary": "yeknal-ui-quality-baseline",
       "secondary": [],
       "mustNotLead": [
-        "yeknal-high-end-visual-design"
+        "yeknal-frontend-design"
       ],
       "rationale": "Nested radius is mechanical geometry in the shared baseline, not a request for a new visual direction."
+    },
+    {
+      "id": "showcase-art-direction",
+      "prompt": "Art-direct the launch page for our camera app as if it were a magazine feature.",
+      "primary": "yeknal-frontend-design",
+      "secondary": [
+        "yeknal-ui-quality-baseline",
+        "yeknal-design-reference-research"
+      ],
+      "mustNotLead": [
+        "yeknal-minimalist-ui",
+        "yeknal-industrial-brutalist-ui"
+      ],
+      "rationale": "Showcase direction is the frontend design skill's deepest level, reached only because the brief asks for it; a named aesthetic preset would impose a style the brief did not choose."
     }
   ]
 }

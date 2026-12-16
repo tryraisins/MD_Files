@@ -49,7 +49,7 @@ If there is no real product to derive from, do not manufacture one. Either build
 
 ## Honesty rules
 
-These are inherited from the evidence rule in `yeknal-design-taste-frontend`. They are not optional decoration, because a faux scene is the one place where a picture can be mistaken for proof.
+These are inherited from the truthful-content rule in `yeknal-frontend-design`'s marketing-page reference. They are not optional decoration, because a faux scene is the one place where a picture can be mistaken for proof.
 
 - Never invent metrics, prices, customer names, avatars, testimonials, dates, logos, or press marks to make a scene look live.
 - Use the product's own demo content, or plainly synthetic content that reads as sample data. A row called "Sample invoice" is honest. A row attributed to a plausible person is not.

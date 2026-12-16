@@ -26,7 +26,9 @@ Then check three things before publishing:
 | --- | --- |
 | `yeknal-animation-vocabulary` | Reverse-lookup glossary the model already answers; its content mirrors a page on the site, which stays. |
 | `yeknal-brainstorm` | General ideation the model already does confidently. |
-| `yeknal-design-taste-frontend-v1` | Compatibility copy of a prompt with no API to break. Its three dials and its arsenal list were salvaged into `skills/yeknal-design-taste-frontend/references/dials-and-arsenal.md`. |
+| `yeknal-design-taste-frontend` | Merged into `yeknal-frontend-design` on 2026-12-16: it repeated that skill's thesis plan and disagreed with `yeknal-high-end-visual-design` about who owned showcase work. Its page grammar is `references/marketing-pages.md`, and its two references moved there too. |
+| `yeknal-design-taste-frontend-v1` | Compatibility copy of a prompt with no API to break. Its three dials and its arsenal list were salvaged into `skills/yeknal-design-taste-frontend/references/dials-and-arsenal.md`, which now lives at `skills/yeknal-frontend-design/references/dials-and-arsenal.md`. |
 | `yeknal-engineering-specialists` | Persona router with no entry gate that also recommends unit tests, against repository policy. |
 | `yeknal-gpt-taste` | Eight-line router with no instructions of its own; its only job was a legacy name in metadata. |
+| `yeknal-high-end-visual-design` | Merged into `yeknal-frontend-design` on 2026-12-16 as `references/showcase-direction.md`, loaded only when a brief asks for showcase-level art direction. |
 | `yeknal-skill-router` | Its own body says it is not registered globally, and the managed bootstrap already does the job. |

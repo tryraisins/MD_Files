@@ -1,11 +1,12 @@
 ---
 name: yeknal-frontend-design
-description: Create distinctive visual direction for new or substantially reshaped UI. Use for typography, composition, palette, interface copy, and anti-generic frontend design.
+description: Set a distinctive visual direction for new or heavily reshaped UI, from product screens to landing pages, portfolios and showcase art direction. Use for typography, composition, palette, interface copy, and anti-generic design. For an existing product use `yeknal-redesign-existing-projects`.
 license: Apache-2.0
 metadata:
   source: https://github.com/anthropics/skills/tree/main/skills/frontend-design
   source-commit: 41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f
-  last-reviewed: "2026-09-07"
+  also-adapted-from: https://github.com/leonxlnx/taste-skill@ce26fc25c0e5e8cab638f883de62d9a86ee5e45b (MIT, LICENSE-taste-skill.txt)
+  last-reviewed: "2026-12-16"
 ---
 
 # Frontend Design
@@ -14,11 +15,23 @@ Work as the design lead of a studio whose reputation rests on giving each client
 
 ## Start from the shared quality floor
 
-`yeknal-ui-quality-baseline` owns tokens, responsive containment, accessibility, loading states, control geometry, and rendered verification. This skill owns the visual thesis; the baseline keeps that thesis from becoming sloppy without flattening it. An explicit brief, approved design, established brand, or platform convention outranks both.
+`yeknal-ui-quality-baseline` owns tokens, responsive containment, accessibility, loading states, control geometry, and rendered verification. This skill owns the visual thesis; the baseline keeps that thesis from becoming sloppy without flattening it. An explicit brief, approved design, established brand, or platform convention outranks both. Never swap frameworks, styling systems, state flow, or dependencies merely to achieve a look.
 
 Follow the baseline's `DESIGN.md` rule: settle the project's authoritative design document (thesis plus reusable tokens) before you build, and keep the implementation honest to it.
 
-Bring in `yeknal-design-reference-research` when the user supplies references or the brief has no defensible direction yet. For anything with AI-generated, retrieved, or agent-executed behavior, also apply `yeknal-human-ai-interface-design`; AI trust is an interaction problem, not a styling problem.
+Bring in `yeknal-design-reference-research` when the user supplies references or the brief has no defensible direction yet. For anything with AI-generated, retrieved, or agent-executed behavior, also apply `yeknal-human-ai-interface-design`; AI trust is an interaction problem, not a styling problem. An existing product goes to `yeknal-redesign-existing-projects`, which decides first whether it needs a redesign at all.
+
+## Choose the depth
+
+Pick one before planning. Each level adds to the one before it.
+
+| Surface | Load | Signs |
+| --- | --- | --- |
+| Product UI | this file only | screens, flows, dashboards, settings, tools used repeatedly |
+| Marketing page | [marketing-pages.md](references/marketing-pages.md) | landing, launch, pricing, portfolio, or any page that persuades and leads to a decision |
+| Showcase | [marketing-pages.md](references/marketing-pages.md) when it is also a marketing page, plus [showcase-direction.md](references/showcase-direction.md) | the brief asks for agency, editorial, or experimental quality, or the piece is judged as art direction |
+
+Do not escalate on your own. Showcase ambition spends performance, accessibility, and maintenance budget that ordinary product screens need to keep, and the user has to ask for it.
 
 ## Ground the work in the subject
 
@@ -53,23 +66,26 @@ If the brief asks for one, do it. Otherwise choose along the free design axes fo
 
 Write a compact plan before code:
 
-1. `Subject` - product, audience, primary job, vernacular.
-2. `Visual thesis` - one sentence for the distinctive idea.
-3. `Evidence` - the reference pattern adopted, what you rejected, and any access or proof limit.
-4. `Color` - the role-named values the product actually needs, including state and data roles.
-5. `Type` - families, roles, scale, and line-length intent.
-6. `Layout` - one or two short ASCII wireframes when structure is open, plus the mobile transformation.
-7. `Interaction` - the one or two moments where motion or feedback earns its place.
-8. `Richness` - the one or two content moments that carry the color and craft, and what stays quiet around them. The baseline's richness budget owns the default; this field names where it lands here.
+1. `Subject` - product, audience, primary job, vernacular. A marketing page adds the decision the page leads to.
+2. `Visual thesis` - one sentence connecting the subject to a distinctive idea.
+3. `Signature` - the one device that makes the work memorable, and three tempting patterns you are rejecting.
+4. `Evidence` - the reference pattern adopted, what you rejected, and any access or proof limit.
+5. `Color` - the role-named values the product actually needs, including state and data roles.
+6. `Type` - families, roles, scale, and line-length intent.
+7. `Layout` - one or two short ASCII wireframes when structure is open, plus the mobile transformation.
+8. `Interaction` - the one or two moments where motion or feedback earns its place.
+9. `Richness` - the one or two content moments that carry the color and craft, and what stays quiet around them. The baseline's richness budget owns the default; this field names where it lands here.
 
-Critique the plan against the brief first. Rewrite any decision you could reuse unchanged on unrelated products. State only the material revision, then implement.
+Critique the plan against the brief first. Reject any thesis that still fits after swapping the logo and the product noun, and rewrite any decision you could reuse unchanged on unrelated products. State only the material revision, then implement.
 
 While building:
 
-- preserve existing behavior, routes, states, data flow, and accessibility unless the brief changes them;
-- reuse the project design system and component contracts when they clear the quality bar;
+- inspect the package manifest before importing anything, and reuse the installed framework, styling system, and primitives;
+- preserve existing behavior, routes, states, data flow, focus order, analytics, and accessibility unless the brief changes them;
+- reuse the project design system and component contracts when they clear the quality bar, extending through tokens and variants instead of forking look-alikes;
 - keep CSS specificity and cascade legible so global and component styles do not quietly cancel each other;
-- use real content; placeholder copy reads as templated as generic styling;
+- use real content; placeholder copy reads as templated as generic styling, and invented people, metrics, or logos are never acceptable;
+- keep client-side animation and pointer work isolated from static rendering, and clean up observers, timelines, and listeners;
 - render and inspect desktop, tablet, mobile, reduced-height, and reduced-motion states.
 
 ## Interface writing
@@ -80,13 +96,14 @@ Write from the user's point of view in plain, active language: name an action fo
 
 Libraries give you mechanics, not a thesis. Follow the stack defaults in AGENTS.md (Tailwind CSS v4 + shadcn/ui on React-compatible stacks, the stack's equivalent otherwise) and use `yeknal-pick-ui-library` when choosing components.
 
-Use `yeknal-animate` for ordinary product motion and `yeknal-oil-motion` for generated, frame-based media driven by scroll, pointer, drag, touch, orientation, audio, data, or component state. Adapt anything you import to the product's tokens, semantics, focus behavior, reduced-motion policy, bundle budget, and dependency strategy; a library's demo styling is not the product identity.
+Use `yeknal-animate` for ordinary product motion and `yeknal-oil-motion` for generated, frame-based media driven by scroll, pointer, drag, touch, orientation, audio, data, or component state. Define each motion's trigger, benefit, interruption, settled state, and reduced-motion behavior. A reference clip is not a timing specification, and scroll hijacking or entrance choreography that delays frequent tasks is never the default. Adapt anything you import to the product's tokens, semantics, focus behavior, reduced-motion policy, bundle budget, and dependency strategy; a library's demo styling is not the product identity.
 
 ## Final critique
 
 Before handoff:
 
 - Could the thesis belong to another product with only the logo swapped?
+- Which decisions came from user need, platform convention, product content, or reference evidence, and which came from habit?
 - Does every structural and decorative device carry information or reinforce the subject?
 - Is every link free of external-link arrows (`↗` / `ArrowUpRight` / U+2197), badges, and emojis, with its destination and behavior carried by the text and accessible name?
 - Is every link free of default, hover, focus, active, visited, and animated underlines, including bottom-border or pseudo-element substitutes, with clear action styling and visible focus outlines instead?
@@ -94,5 +111,6 @@ Before handoff:
 - Is there one memorable idea rather than several competing effects?
 - Do copy, loading, empty, error, and success states sound like one product?
 - Does it hold up with keyboard, touch, zoom, narrow width, low height, slow network, and reduced motion?
+- Did the loaded depth file's own checks pass?
 
 Remove one nonessential flourish after the first pass. Separate what you actually rendered and verified from what you inferred from code.

@@ -1,8 +1,8 @@
 # Dials and creative arsenal
 
-The three design dials and the technique library from the retired v1 taste-skill, kept as a reference for scale and vocabulary. They are legacy heuristics, not current requirements: `yeknal-design-taste-frontend` and `yeknal-ui-quality-baseline` decide what ships, and a dial value is a starting bias rather than a rule to enforce.
+The three design dials and the technique library from the retired v1 taste-skill, kept as a reference for scale and vocabulary. They are legacy heuristics, not current requirements: `yeknal-frontend-design` and `yeknal-ui-quality-baseline` decide what ships, and a dial value is a starting bias rather than a rule to enforce.
 
-Adapted from [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) at commit `ce26fc25c0e5e8cab638f883de62d9a86ee5e45b` (MIT). Licence: [../LICENSE.txt](../LICENSE.txt).
+Adapted from [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) at commit `ce26fc25c0e5e8cab638f883de62d9a86ee5e45b` (MIT). Licence: [../LICENSE-taste-skill.txt](../LICENSE-taste-skill.txt).
 
 ## Dial definitions
 

@@ -413,32 +413,6 @@
         "yeknal-frontend-developer"
       ]
     },
-    "yeknal-design-taste-frontend": {
-      "title": "Design taste for the web",
-      "purpose": "Designs and builds expressive landing pages, portfolios and marketing sites from real product evidence instead of reusable AI layouts.",
-      "tasks": [
-        "design"
-      ],
-      "whenToUse": [
-        "A new web experience needs distinctive art direction and working code.",
-        "You want a landing page that doesn’t look like a template.",
-        "The brand has a story the layout should carry."
-      ],
-      "avoid": "For an existing product, use Redesign an existing product instead.",
-      "example": {
-        "ask": "Design and build a launch page for our note-taking app that feels like ours.",
-        "outcome": "It pulls the visual direction from the product itself, then builds a responsive page with real copy and states."
-      },
-      "attribution": {
-        "credit": "Adapted from Leonxlnx’s taste-skill collection.",
-        "license": "MIT",
-        "sourceUrl": "https://github.com/leonxlnx/taste-skill"
-      },
-      "related": [
-        "yeknal-frontend-design",
-        "yeknal-high-end-visual-design"
-      ]
-    },
     "yeknal-domain-modeling": {
       "title": "Domain modeling",
       "purpose": "Clarifies a project’s domain terms and boundaries and records the decisions in a glossary or architecture decision record.",
@@ -510,28 +484,35 @@
     },
     "yeknal-frontend-design": {
       "title": "Frontend design",
-      "purpose": "Sets a distinctive visual direction for new or heavily reshaped UI, from typography and composition to palette, interface copy, and where the visual richness goes.",
+      "purpose": "Sets a distinctive visual direction for new or heavily reshaped UI, from product screens to landing pages, portfolios and showcase art direction, covering typography, composition, palette, interface copy and where the visual richness goes.",
       "tasks": [
         "design"
       ],
       "whenToUse": [
-        "You are designing a new screen or product surface.",
+        "You are designing a new screen, product surface or landing page.",
         "A design looks generic and needs a clear point of view.",
+        "The brief asks for showcase-level art direction for a launch or portfolio piece.",
         "Typography, colour and layout need to work as one system."
       ],
+      "avoid": "For an existing product, use Redesign an existing product instead. It does not raise everyday screens to showcase ambition unless the brief asks.",
       "example": {
         "ask": "Design the pricing page so it doesn’t look like every other SaaS template.",
         "outcome": "It sets a visual direction from the product’s content, picks type and colour roles and builds the page with real copy."
       },
+      "previousNames": [
+        "yeknal-design-taste-frontend",
+        "yeknal-high-end-visual-design"
+      ],
       "attribution": {
-        "credit": "Adapted from Anthropic’s frontend-design skill. Its library guidance credits Rare UI, which requires attribution if you install one of its components.",
-        "license": "Apache-2.0",
+        "credit": "Adapted from Anthropic’s frontend-design skill (Apache-2.0). Its marketing-page and showcase references, dials and techniques are adapted from Leonxlnx’s taste-skill collection (MIT). Its library guidance credits Rare UI, which requires attribution if you install one of its components.",
+        "license": "Apache-2.0 and MIT",
         "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
       },
       "related": [
         "yeknal-ui-quality-baseline",
         "yeknal-design-reference-research",
-        "yeknal-redesign-existing-projects"
+        "yeknal-redesign-existing-projects",
+        "yeknal-product-scenes"
       ]
     },
     "yeknal-frontend-developer": {
@@ -651,32 +632,6 @@
         "yeknal-review",
         "yeknal-troubleshoot",
         "yeknal-domain-modeling"
-      ]
-    },
-    "yeknal-high-end-visual-design": {
-      "title": "High-end visual design",
-      "purpose": "Creates art-directed, showcase-level web interfaces with a product-specific visual idea, expressive type, deliberate composition and considered motion.",
-      "tasks": [
-        "design"
-      ],
-      "whenToUse": [
-        "The brief explicitly asks for agency, editorial or experimental quality.",
-        "A launch or showcase page needs a strong visual idea.",
-        "Ordinary product styling isn’t enough for this piece."
-      ],
-      "avoid": "For everyday product UI, use Frontend design instead.",
-      "example": {
-        "ask": "Art-direct the launch page for our camera app as if it were a magazine feature.",
-        "outcome": "It develops a visual thesis from the product, then builds a page with editorial type, imagery and restrained motion."
-      },
-      "attribution": {
-        "credit": "Adapted from Leonxlnx’s taste-skill collection.",
-        "license": "MIT",
-        "sourceUrl": "https://github.com/leonxlnx/taste-skill"
-      },
-      "related": [
-        "yeknal-design-taste-frontend",
-        "yeknal-frontend-design"
       ]
     },
     "yeknal-human-ai-interface-design": {
@@ -1110,7 +1065,7 @@
         "sourceUrl": "https://github.com/benjitaylor/skills/tree/main/stageshow"
       },
       "related": [
-        "yeknal-design-taste-frontend",
+        "yeknal-frontend-design",
         "yeknal-brandkit",
         "yeknal-pick-ui-library",
         "yeknal-animate"

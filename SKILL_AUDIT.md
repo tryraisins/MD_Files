@@ -36,6 +36,7 @@ Security remains four focused skills in both core and the `security` pack. Combi
 - `NeetigyaShah/deep-research` became a progressively disclosed mode inside `yeknal-research-analysis`; its standalone follow-up skill was omitted because the canonical mode already covers evidence-only follow-up.
 - AppLlama's research and app-design skills became one `yeknal-mobile-app-design` skill. Existing `yeknal-animate-expo`, `yeknal-imagegen-frontend-mobile`, and `yeknal-ui-quality-baseline` instructions remain authoritative for their narrower concerns.
 - The former fixed `yeknal-gpt-taste` recipe was consolidated into the evidence-led `yeknal-high-end-visual-design` workflow. `yeknal-gpt-taste` remains only as an explicit compatibility route so existing prompts do not break.
+- `yeknal-design-taste-frontend` and `yeknal-high-end-visual-design` were merged into `yeknal-frontend-design` on 2026-12-16. All three repeated one thesis, signature and rejection plan and disagreed about who owned showcase work. The survivor chooses a depth (product UI, marketing page, showcase) and loads `references/marketing-pages.md` or `references/showcase-direction.md`; both old names redirect on the portfolio.
 - `ibelick/ui-skills` was incorporated as focused method improvements: existing UI, design-research, and SEO entries now cover narrow-surface repair, durable `DESIGN.md` evidence, and complete page-metadata review without adding a second universal UI router. The TypeScript, Python, and Go anti-slop material is one language-aware simplification lens in `yeknal-engineering-specialists` and `yeknal-review`, not three duplicate language personas.
 
 ### Kept separate
@@ -70,7 +71,7 @@ The following folders were renamed to match their existing skill names:
 Six oversized design skills were split without discarding their specialist material:
 
 - `brandkit/references/brand-system-and-prompts.md`
-- `design-taste-frontend/references/patterns-redesign-and-sources.md`
+- `design-taste-frontend/references/patterns-redesign-and-sources.md` (now `frontend-design/references/advanced-techniques.md`)
 - `emil-design-eng/references/component-motion-craft.md`
 - `image-to-code/references/implementation-and-extraction.md`
 - `imagegen-frontend-mobile/references/mobile-art-direction-system.md`

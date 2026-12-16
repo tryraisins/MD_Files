@@ -85,4 +85,4 @@ Before completion:
 3. Compare the result with the stated thesis and rejection list. Remove any element that exists only because it is fashionable.
 4. Report what was verified and keep browser, device, network, data, and deployment claims inside the evidence boundary.
 
-Load [dials-and-arsenal.md](references/dials-and-arsenal.md) when a brief needs a starting bias on variance, motion intensity, or density, or when you want the vocabulary for a named technique (bento grid, sticky scroll stack, magnetic button, spotlight border). The dial values are biases to argue against, not targets to hit.
+Load [dials-and-arsenal.md](../../../skills/yeknal-frontend-design/references/dials-and-arsenal.md) when a brief needs a starting bias on variance, motion intensity, or density, or when you want the vocabulary for a named technique (bento grid, sticky scroll stack, magnetic button, spotlight border). The dial values are biases to argue against, not targets to hit.
