@@ -4,6 +4,23 @@ Last updated: 2026-12-16
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
 
+## Visual-direction merge: three skills into `yeknal-frontend-design` (2026-12-16, catalog and portfolio published; npm not released)
+
+**Why:** `yeknal-frontend-design`, `yeknal-design-taste-frontend` and `yeknal-high-end-visual-design` each asked for the same thesis, signature and three-rejection plan, and disagreed about who owned showcase work.
+
+**Shape** (`ef72570`, description tuned in `d12dfa4`): `frontend-design` stays the core entry point named in `AGENTS.md`. It now picks a depth first: product UI (the skill alone), marketing page (`references/marketing-pages.md`), or showcase (`references/showcase-direction.md`, only when the brief asks). The two taste-skill references moved in as `dials-and-arsenal.md` and `advanced-techniques.md` (formerly `patterns-redesign-and-sources.md`, which no skill linked). The MIT notice is `LICENSE-taste-skill.txt`, and presentation attribution reads "Apache-2.0 and MIT". Both absorbed skills are in `archive/skills/` and listed in `archive/README.md`; `previousNames` redirects their portfolio pages.
+
+**Follow-on edits:** profiles (design 25 → 23, published 61 → 59), `skills.sh.json`, `llms.txt`, README counts and design list, PROVENANCE (a new MIT row for the references; old rows repointed), SKILL_AUDIT, `product-scenes` (truthful-content rule now cites the marketing reference), and routing: `new-distinctive-landing-page` now leads with `frontend-design`, two `mustNotLead` lists repointed, and a new `showcase-art-direction` case. The CLI test's `design\s+25` assertion moved to 23, as on earlier profile changes.
+
+**Verified:** skill audit 59/0/0, link audit 256 links 0 unresolved (after repointing the archived skill's moved link), routing 64 cases, cross-references 7/7, CLI tests 50/50, `catalog:check`, `sync-portfolio --validate`, `verify-archived-cleanup.js` all scenarios. CI green on `b048f13` and `0ada36a`. Portfolio `19dfc0d` deployed; `gh-pages` has redirect pages for both old slugs to `/skills/frontend-design/`, and its `files.json` lists both new references and the notice at pin `d12dfa4`.
+
+**Search ranking** (the CLI's lexical scorer replayed over catalog entries only; the scratchpad script is gone): `frontend-design` ranks first for landing-page, pricing-page, dashboard-direction and editorial prompts, and second for "premium high-end visual design for a portfolio site". For "art-direct the launch page ... like a magazine feature" it went from 54th before the merge to 7th; `launch-readiness` and `product-scenes` win on the word "launch", which is acceptable lexical noise. It does not take the launch-readiness or product-scene prompts.
+
+**Open:**
+- npm `yeknal@2.15.2` still lists both old names in its `design` profile, so `npx yeknal skills design` prints a `[skip] ... no longer published` line until a patch release ships the new `profiles.json`.
+- This machine's installed agent skills still hold the old `frontend-design`, `design-taste-frontend` and `high-end-visual-design` (CLI search shows them as `installed` and ranks them over the catalog). `npx yeknal setup` would update them and retire the archived two with backups.
+- Not reviewed for merging yet: `industrial-brutalist-ui` and `minimalist-ui` as presets under a direction skill.
+
 ## Flow teardown for design reference research (2026-12-16, published)
 
 **Source:** an X post launching Inspicado, an MCP of real app screens, and a reply pointing to Uiland. Both are account-gated: Uiland's MCP answers "Connect your UILand account", and Inspicado's own thread counts signups (its site did not answer from this network). The Appllama MCP needs the paid Pro plan. None is vendored.
