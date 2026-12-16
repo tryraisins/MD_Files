@@ -37,6 +37,16 @@ runs/<brief>-<arm>/
     1440-reduced.png
 ```
 
+## Flow capture
+
+`--steps` walks a multi-step flow instead of one URL, for the [flow teardown](../../skills/yeknal-design-reference-research/references/flow-teardown.md) in `yeknal-design-reference-research`:
+
+```bash
+node tools/design-eval/capture.mjs --steps runs/onboarding/acme.flow.json --out runs/onboarding/acme
+```
+
+It writes `shots/<width>/<NN>-<name>.png` per step (default widths 390 and 1440) and a `manifest.json` with each step's URL, title, headings, overflow and unnamed-control count. It stops a width at the first sign-in, payment, one-time-code or bot-check wall, and refuses to type into password, payment or one-time-code fields. A step whose target is missing keeps a `-failed` capture and exits 1; an invalid steps file exits 2 before a browser starts.
+
 ## Conformance probes
 
 `conformance.mjs` checks rules that have an exact value, without a judge:

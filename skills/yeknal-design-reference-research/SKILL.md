@@ -33,6 +33,8 @@ Do not compare surfaces that share only an aesthetic. A checkout belongs beside 
 
 Use a gallery to discover examples, then follow through to the original product when a consequential claim depends on current behavior. A screenshot gallery does not prove usability, conversion, accessibility, performance, or production adoption.
 
+When the decision concerns a sequence (onboarding, pricing to checkout, setup, search to result), walk the live products with a [flow teardown](references/flow-teardown.md). It captures every public step at phone and desktop widths from a repeatable steps file, and stops at any sign-in, payment, or bot-check wall.
+
 If the repository's visual rules are unclear, or the user wants a reusable `DESIGN.md`, treat that as a separate design-system documentation job and keep this research to decisions.
 
 ## Extract patterns before styling

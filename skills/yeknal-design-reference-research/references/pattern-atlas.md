@@ -53,6 +53,7 @@ Use this when the research target is a page, section, or reusable component. It 
 - Study sequences, not isolated screens: entry, setup, working state, commitment, success, recovery, and return.
 - Record what each transition means—push, replace, modal, sheet, inline disclosure, overlay, or external system handoff.
 - Compare desktop and mobile versions to learn what moved, condensed, became a sheet, or disappeared. Copying desktop pixels into a phone viewport is not responsiveness.
+- To capture a live product's flow in order, run a [flow teardown](flow-teardown.md).
 
 ## Source-owned components
 

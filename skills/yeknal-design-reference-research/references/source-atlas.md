@@ -1,6 +1,6 @@
 # UI source atlas
 
-Reviewed 2026-09-12; MotionVideo added 2026-10-26. Use this as routing guidance, not as a mandatory browse list. Recheck live sources when a task depends on current content.
+Reviewed 2026-09-12; MotionVideo added 2026-10-26; Appllama rechecked and flow teardown added 2026-12-16. Use this as routing guidance, not as a mandatory browse list. Recheck live sources when a task depends on current content.
 
 ## How the review was performed
 
@@ -15,7 +15,8 @@ All supplied URLs were attempted through a text-capable web reader and a rendere
 
 | Source | Best use | Important boundary |
 | --- | --- | --- |
-| [Appllama skills](https://github.com/Appllama/appllama-skills) | Researching native mobile screens and full-flow navigation grammar; its two skills were reviewed at `dd5caaec3d5d50ad7fc0324da238119c6b7c3707`. | Extract patterns, not competitor pixels. MCP access is optional and may be paid. Use `mobile-app-design` for implementation. |
+| [Appllama skills](https://github.com/Appllama/appllama-skills) | Native mobile build bar and full-flow navigation grammar (push vs replace, sheets, one-way doors); MIT, rechecked 2026-12-16 at `7682d2c38224e35366029dfac57e22d64d17f9f8`. | Its research skill depends on the Appllama MCP, which needs the paid Pro plan, so vendor nothing from it. Its app-design skill works without the MCP. Extract patterns, not competitor pixels. Use `mobile-app-design` for implementation. |
+| [Flow teardown](flow-teardown.md) | Capturing a live product's public flow step by step at phone and desktop widths, with a repeatable steps file. | Free and current, but stops at any sign-in, payment, or bot-check wall. Account-gated screen libraries and their MCP servers (Mobbin, Refero, Uiland, Inspicado, Appllama MCP, checked 2026-12-16) reach past that wall; this catalog does not depend on them. |
 | [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) | Current Apple platform foundations, components, inputs, layout, accessibility, and platform conventions. | Apply to Apple platforms and Apple-like web behavior with judgment; do not impose iOS chrome on unrelated products. |
 | [SaaSFrame](https://www.saasframe.io/) | End-to-end SaaS website and product flows, including paired desktop/mobile examples and state categories. | Gallery screens do not prove flow correctness; verify the original product when needed. |
 
