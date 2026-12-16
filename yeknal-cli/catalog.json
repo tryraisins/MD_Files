@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "f10f86eb1e2c9fa8bc5ed72fe32a68e3a2b1aebd",
+  "sourceRevision": "99c1b149ec37a757ff0749727cb5edb2499ee8d3",
   "version": "2.15.2",
   "skills": [
     {
@@ -774,7 +774,7 @@
         "useful",
         "yeknal-design-reference-research"
       ],
-      "version": "29d3f3aedcc6755619f211c0abc6a1c1adfb687b1c53646e41445092c5f7f52c",
+      "version": "91e1c2f4355836a5f31e2d19fabc653e7d72641f7f9df1d0521197d4edb9d907",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -782,9 +782,14 @@
           "size": 283
         },
         {
+          "path": "references/flow-teardown.md",
+          "sha256": "d51d8832378c4452e7169d7443ca0bb8c59c81270bc1be13bc2a95beb2ba5f50",
+          "size": 6191
+        },
+        {
           "path": "references/pattern-atlas.md",
-          "sha256": "c4b5ab88259601e476ee0623336017817bca6ae9327bcde13870ef78b1cd9461",
-          "size": 5093
+          "sha256": "5fb18f336714526bec0d6d8696d9a03f70efb36407c9eaa9c54b0c36ba80d5ab",
+          "size": 5179
         },
         {
           "path": "references/reference-match-loop.md",
@@ -798,13 +803,13 @@
         },
         {
           "path": "references/source-atlas.md",
-          "sha256": "2902d09b00c62f318c6c44129299d5cff4c1f679c3044c90df557ae886d78b57",
-          "size": 9383
+          "sha256": "8440e4fec5f9304c3f69ad67e75a69c6d7aedb6f0fa11329ec28340eaeb96a09",
+          "size": 9984
         },
         {
           "path": "SKILL.md",
-          "sha256": "2076b210b6a0ab7d655b282b316f3401cb5f2ce43a99b073e9501e62ff9a979d",
-          "size": 6854
+          "sha256": "7ea7b68419eb912fd095981d2ae34bdb71b26eb252c0a0112ad4a62c525f9f92",
+          "size": 7171
         }
       ]
     },
