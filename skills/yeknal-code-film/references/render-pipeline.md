@@ -35,7 +35,7 @@ node <skill>/scripts/render-frames.mjs --url http://127.0.0.1:8000/film.html --s
 - `--subframes K --shutter S` draws K sub-frames spread over fraction S of each frame interval and averages them: motion blur. 16 sub-frames at a 0.45 shutter is a good final setting; it multiplies render time by K, so use 1 for drafts.
 - `--audio file.wav` muxes the soundtrack as AAC 192k and trims it to the picture.
 
-Screen recording is not a substitute: it drops frames and ties the result to the machine's speed.
+Capturing the finished film with a screen recorder is not a substitute: it drops frames and ties the result to the machine's speed. A recording used as source footage is different; see [screen recording to demo](recording-to-demo.md).
 
 ## Beats from audio
 

@@ -168,7 +168,8 @@
       "whenToUse": [
         "You are starting work in a large repository and do not know where a behavior lives.",
         "The question is conceptual and searching for it would need several vocabulary guesses.",
-        "You need call sites, importers, or the tests that touch a route."
+        "You need call sites, importers, or the tests that touch a route.",
+        "You are about to change a shared file and want to see what depends on it."
       ],
       "avoid": "It is not exhaustive and it is not GraphRAG. For every mention of a known identifier, use grep; for a small repository, grep is already one call.",
       "example": {
@@ -1023,7 +1024,8 @@
       "whenToUse": [
         "You want an animated loop, explainer or mascot film made without a video editor.",
         "A generated animation looks right in stills but freezes, stutters or drifts when it plays.",
-        "A clip needs to be exported for X with the right encoding and loudness."
+        "A clip needs to be exported for X with the right encoding and loudness.",
+        "You have a screen recording and want a short product demo that keeps the real interface."
       ],
       "avoid": "For deciding whether a video should exist and how to pace it, start with Web animation's rendered-video guidance. For a single faux product still, use Product scenes.",
       "requirements": "Rendering needs Playwright and ffmpeg. Blender is optional.",

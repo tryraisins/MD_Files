@@ -24,7 +24,7 @@ import re
 import sys
 from collections import defaultdict, deque
 
-SCHEMA = 2
+SCHEMA = 3
 CODE_EXT = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".py"}
 IGNORE_DIRS = {
     ".git", "node_modules", "dist", "build", ".next", ".turbo", "vendor",
@@ -122,8 +122,14 @@ def extract_py(text, path):
                 if isinstance(child, ast.Import):
                     for a in child.names:
                         imports.add(a.name)
-                elif child.module and child.level == 0:
-                    imports.add(child.module)
+                else:
+                    # Leading dots mark a relative import; resolve_py reads them.
+                    base = "." * child.level + (child.module or "")
+                    if child.module:
+                        imports.add(base)
+                    # `from package import module` names a file, not a symbol.
+                    sep = "." if child.module else ""
+                    imports.update(f"{base}{sep}{a.name}" for a in child.names if a.name != "*")
             elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 args = ", ".join(a.arg for a in child.args.args[:6])
                 sig = f"{'async ' if isinstance(child, ast.AsyncFunctionDef) else ''}def {child.name}({args})"
@@ -185,7 +191,27 @@ def read_tsconfig_paths(root):
     return aliases
 
 
+def resolve_py(spec, from_file, root, fileset):
+    level = len(spec) - len(spec.lstrip("."))
+    parts = spec.lstrip(".").replace(".", os.sep)
+    here = os.path.dirname(from_file)
+    if level:
+        for _ in range(level - 1):
+            here = os.path.dirname(here)
+        bases = [here]
+    else:
+        bases = [os.path.join(root, p) for p in ("", "src", "backend", "frontend")] + [here]
+    for base in bases:
+        full = os.path.normpath(os.path.join(base, parts))
+        for cand in (full + ".py", os.path.join(full, "__init__.py")):
+            if cand in fileset and cand != from_file:
+                return cand
+    return None
+
+
 def resolve(spec, from_file, root, fileset, aliases):
+    if from_file.endswith(".py"):
+        return resolve_py(spec, from_file, root, fileset)
     if spec.startswith("."):
         base = os.path.normpath(os.path.join(os.path.dirname(from_file), spec))
         stem, ext = os.path.splitext(base)
@@ -248,7 +274,7 @@ def build(root, out_path, max_terms=2500):
                 continue
             full = os.path.normpath(os.path.join(dirpath, name))
             try:
-                text = open(full, encoding="utf-8", errors="replace").read()
+                text = open(full, encoding="utf-8-sig", errors="replace").read()
             except OSError:
                 skipped += 1
                 continue
@@ -290,10 +316,9 @@ def build(root, out_path, max_terms=2500):
             postings[term].append([idx, min(tf, 40)])
 
     for f in files:
-        for spec in f["_imports"]:
-            target = resolve(spec, f["path"], root, fileset, aliases)
-            if target:
-                edges.append({"from": f["rel"], "to": rel(root, target), "type": "imports"})
+        targets = {resolve(spec, f["path"], root, fileset, aliases) for spec in f["_imports"]}
+        for target in sorted(t for t in targets if t):
+            edges.append({"from": f["rel"], "to": rel(root, target), "type": "imports"})
 
     route_index = [(n["id"], n["path"]) for n in nodes if n["type"] == "route"]
     for f in files:
@@ -380,6 +405,64 @@ def structural_related(graph, relpath):
     return out
 
 
+def impact(graph, target, depth):
+    """Walk importers outward from target. Returns (reached, tests, more).
+
+    reached maps a file to (hop, the file it reaches target through). tests maps
+    a test to (closeness, why it is listed), import paths before route mentions. more is True when importers exist past depth.
+    """
+    importers = defaultdict(set)
+    for e in graph["edges"]:
+        if e["type"] == "imports":
+            importers[e["to"]].add(e["from"])
+    reached, more = {target: (0, None)}, False
+    queue = deque([target])
+    while queue:
+        current = queue.popleft()
+        hop = reached[current][0]
+        for user in sorted(importers[current]):
+            if user in reached:
+                continue
+            if hop >= depth:
+                more = True
+                continue
+            reached[user] = (hop + 1, current)
+            queue.append(user)
+    del reached[target]
+    tests = {p: (hop, f"imports, hop {hop}") for p, (hop, _) in reached.items() if is_test(p)}
+    affected = {target, *reached}
+    for e in graph["edges"]:
+        if e["type"] == "exercises":
+            owner, _, route = e["to"].partition("#route:")
+            if owner in affected and e["from"] != target:
+                tests.setdefault(e["from"], (depth + 1, f"mentions route {route} in {owner}"))
+    return reached, tests, more
+
+
+def render_impact(target, reached, tests, more, depth, budget_tokens):
+    code = sorted((hop, p, via) for p, (hop, via) in reached.items() if p not in tests)
+    direct = [c for c in code if c[0] == 1]
+    indirect = [c for c in code if c[0] > 1]
+    lines = [f"direct importers, not counting tests ({len(direct)})"] + [f"  {p}" for _, p, _ in direct]
+    ranked = sorted(tests.items(), key=lambda kv: (kv[1][0], kv[0]))
+    lines += [f"tests that reach it, closest first ({len(tests)})"]
+    lines += [f"  {p}  [{why}]" for p, (_, why) in ranked]
+    lines += [f"indirect importers ({len(indirect)})"]
+    lines += [f"  {p}  [hop {hop}, via {via}]" for hop, p, via in indirect]
+    head = f"impact({target}): {len(direct)} direct, {len(indirect)} indirect, {len(tests)} tests, depth {depth}"
+    out, used = [head], len(head)
+    for i, line in enumerate(lines):
+        if used + len(line) + 1 > budget_tokens * 4:
+            out.append(f"(truncated: {len(lines) - i} more lines; raise --budget or lower --depth)")
+            break
+        out.append(line)
+        used += len(line) + 1
+    if more:
+        out.append(f"(importers continue past depth {depth}; raise --depth to follow them)")
+    out.append("(static imports only: confirm with grep before treating this as complete)")
+    return "\n".join(out)
+
+
 def snippets(root, relpath, terms, weights, want=4):
     full = os.path.join(root, relpath)
     try:
@@ -455,7 +538,11 @@ def load(root, out_path):
     path = out_path or os.path.join(root, ".codegraph", "graph.json")
     if not os.path.exists(path):
         sys.exit(f"no index at {path}; run: codegraph.py build --root {root}")
-    return json.load(open(path, encoding="utf-8"))
+    with open(path, encoding="utf-8") as fh:
+        graph = json.load(fh)
+    if graph.get("schema") != SCHEMA:
+        sys.exit(f"index at {path} is from another version; rebuild: codegraph.py build --root {root}")
+    return graph
 
 
 def main(argv=None):
@@ -473,7 +560,8 @@ def main(argv=None):
     q.add_argument("--task")
     q.add_argument("--symbol")
     q.add_argument("--file")
-    q.add_argument("--impact", help="show files that import the given file")
+    q.add_argument("--impact", help="show direct and indirect importers of a file, and the tests that reach it")
+    q.add_argument("--depth", type=int, default=3, help="import hops followed by --impact (default 3)")
     q.add_argument("--budget", type=int, default=1200)
     q.add_argument("--tests", action="store_true")
     q.add_argument("--json", action="store_true")
@@ -498,12 +586,20 @@ def main(argv=None):
         return
 
     if args.impact:
-        target = args.impact.replace(os.sep, "/")
-        users = [e["from"] for e in g["edges"] if e["to"] == target and e["type"] == "imports"]
-        results = [(target, 100.0, [os.path.basename(target)])]
-        results += [(u, 60.0, ["imports"]) for u in users]
-        print(render(g, root, results, args.budget,
-                     f"impact({target}): {len(users)} direct importers", args.tests))
+        if args.depth < 1:
+            sys.exit("--depth must be 1 or more")
+        target = os.path.normpath(args.impact).replace(os.sep, "/")
+        if target not in g["files"]:
+            sys.exit(f"file not in index: {target} (use a path relative to --root, or rebuild)")
+        reached, tests, more = impact(g, target, args.depth)
+        if args.json:
+            print(json.dumps({"target": target, "depth": args.depth, "more": more,
+                              "importers": [{"file": p, "hop": h, "via": v}
+                                            for p, (h, v) in sorted(reached.items(), key=lambda kv: (kv[1][0], kv[0]))],
+                              "tests": [{"file": p, "reason": w}
+                                        for p, (_, w) in sorted(tests.items(), key=lambda kv: (kv[1][0], kv[0]))]}, indent=1))
+        else:
+            print(render_impact(target, reached, tests, more, args.depth, args.budget))
         return
 
     if args.file:

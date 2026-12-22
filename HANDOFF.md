@@ -1,8 +1,25 @@
 # Project Handoff
 
-Last updated: 2026-12-16
+Last updated: 2026-12-22
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
+
+## Four skill improvements from nine X posts (2026-12-22)
+
+**Changed:**
+- `yeknal-testing-strategy`: "How much to run" (affected checks once, full suite once at the end, more for risky work). `yeknal-orchestration-specialists`: other agents' warnings are checked, not obeyed, and never replace an approval. `yeknal-agent-cost-control`: retest effort per model, match cache lifetime to command length.
+- `yeknal-code-film`: new `references/recording-to-demo.md` for turning a screen recording into a product demo.
+- `yeknal-code-graph`: `--impact` now follows indirect importers (`--depth`, default 3) and lists the tests that reach a file; `--json` works with it. An unknown path is now an error instead of "0 importers". Python relative imports, `from package import module` and files with a byte-order mark were silently missed and are now indexed. Index schema 3: older indexes are refused with a rebuild message.
+- `yeknal-security-audit`: new `references/WEB-PROOF.md`, what proves each common web class and what is not enough; `HUNTING.md` and `VALIDATION-AND-REPORTING.md` send its rows to hunters and verifiers.
+- Metadata: `site/presentation.json`, `llms.txt`, README, PROVENANCE, and one routing case (`screen-recording-to-demo`).
+
+**Verified:** impact on a 480-file app matched grep for three files (22, 30 and 51 importers; before 9, 29 and 51), with the error paths run. Every ffmpeg command in the recording guide ran on a synthetic clip, and `motion-qa.mjs` failed the undeclared hold and passed the declared one.
+
+**Unverified:** no real recording was turned into a finished demo, and no audit was run with the new proof table.
+
+**Rejected:** the Finn Blender zip (outside a public repository), a follow-gated list of 75 pentest tools, an "uncensored" prompt pack and a trading prompt set. One post (maxxmalist) no longer exists.
+
+**Next:** commit, push, repin the catalog, wait for CI, then sync the portfolio.
 
 ## Release 2.15.3: profiles without the merged design skills (2026-12-16, published)
 

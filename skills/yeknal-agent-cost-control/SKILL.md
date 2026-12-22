@@ -2,7 +2,7 @@
 name: yeknal-agent-cost-control
 description: Cut agent inference spend without losing quality. Use when an LLM bill or per-task cost is too high, sessions feel expensive, or you are choosing models, effort, or caching.
 metadata:
-  last-reviewed: "2026-10-24"
+  last-reviewed: "2026-12-22"
   boundary: "Measures and changes cost. Does not decide who does the work."
 ---
 
@@ -69,6 +69,10 @@ Effort is not a cost dial to turn down by default. In [one published review pipe
 
 Effort can follow the stage of the work instead of being one setting for the whole session. Planning, storyboards, stills and review notes rarely need the level that a long unattended build does. Work at the lower level, raise it in the same conversation just before the build, and lower it again afterwards, so the context stays in one session. The top level is not automatically the best: in one [reported comparison](https://x.com/flxrnc/status/2120207374250049675) the highest setting spent its whole thinking budget on a drawing task and returned no image, while a lower one produced the best result. Treat that as a reason to A/B the top level, not as a rule against it. In scripts and headless runs, name the model and effort on every command. A script that inherits the interactive session's model can spend on the expensive one without asking.
 
+**Retest effort when the model changes.** A level does not mean the same amount of thinking on two models, so a setting tuned on the old one is a guess on the new one. Start at the new model's default, then compare several levels on your own tasks, including the lowest, on quality, tokens and cost per task. Anthropic says this directly for [Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#calibrate-effort).
+
+**Match cache lifetime to command length.** A prompt cache that expires while a build or test suite runs is rewritten at full price on the next call. If you control the API requests and commands often outlast the default lifetime (five minutes on the Claude API), try the longer one. Anthropic reports 20 to 25% lower cost on tasks with long commands using its one-hour cache. Writes to that cache cost more, so keep it only if your own runs come out cheaper.
+
 ## Failure modes
 
 | Symptom | Likely cause | Check |
@@ -77,6 +81,8 @@ Effort can follow the stage of the work instead of being one setting for the who
 | Most spend in one session | Work never split | That session's call count and share |
 | Cheap model, worse reviews | Silent finding loss | Findings that led to a change |
 | Prefix work gave no saving | Cache already warm | Cache-read share before the change |
+| Cost or quality moved after a model upgrade | Effort setting carried over untested | Several effort levels on the same tasks |
+| Uncached input spikes after long commands | Cache expired during the command | Gap between calls against the cache lifetime |
 | Cost fell, latency rose | Fewer, larger calls | p50 and p95 per run, not just spend |
 
 ## Reporting

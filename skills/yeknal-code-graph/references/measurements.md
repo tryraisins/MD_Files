@@ -26,6 +26,20 @@ The first version indexed only names and structure, with no file content. On the
 
 The remaining weakness has the same root cause. Term matching has no semantics, so a question phrased in different vocabulary from the code still misses.
 
+## Impact queries
+
+Measured on 2026-12-22 against a later state of the same kind of app (about 480 indexed files, Python and TypeScript). The comparison set is every tracked file with an import statement naming the target.
+
+| Target | Importers by grep | Found before | Found now |
+| --- | --- | --- | --- |
+| `backend/job_sources/normalize.py` | 22 | 9 | 22 |
+| `backend/auth_service.py` | 30 | 29 | 30 |
+| `frontend/src/lib/authorizedFetch.ts` | 51 | 51 | 51 |
+
+The earlier version skipped Python relative imports and `from package import module`, and it dropped every import in a Python file that starts with a byte-order mark. An index built by it is refused, so rebuild once.
+
+Reach grows fast through a hub. `rate_limit_storage.py` has one direct importer, the app entry point, and through it 25 indirect importers and 45 tests within three hops. That is a true statement about the imports and a poor test plan, which is why direct importers and the closest tests come first.
+
 ## Reading the result honestly
 
 Do not present this as a way to escape a usage limit. It will not. Session length and number of turns dominate cost far more than retrieval. What it does is shorten the orientation phase in a large repository, and answer call-site and importer questions that would otherwise take several searches.

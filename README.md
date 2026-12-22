@@ -202,7 +202,7 @@ The consolidated routers are `yeknal-orchestration-specialists` and `yeknal-rese
 - `yeknal-oil-motion`: a specialized workflow for generated or captured frame-based interactive media, adapted from `oil-oil/oil-motion`.
 - `yeknal-pick-ui-library`: dependency-aware component selection with Rare UI, beUI, Spectrum UI, and Spell UI treated as inspectable source registries, not default dependencies.
 - `yeknal-free-assets`: free-to-use images, archival media, 3D models, textures and HDRIs from sources that need no account, with each item's license verified on its own page and recorded in a per-asset ledger that drives shipped credits.
-- `yeknal-code-film`: films drawn in code (canvas, three.js, headless Blender) and rendered frame by frame, with a timing file as master clock, a `renderAt(t)` page contract, a frame renderer, and measured motion QA for freezes, loop seams, hero size and loudness. `yeknal-animate`'s rendered-video reference still decides what the film should say.
+- `yeknal-code-film`: films drawn in code (canvas, three.js, headless Blender) and rendered frame by frame, with a timing file as master clock, a `renderAt(t)` page contract, a frame renderer, and measured motion QA for freezes, loop seams, hero size and loudness. It also cuts a real screen recording into a product demo without redrawing the interface. `yeknal-animate`'s rendered-video reference still decides what the film should say.
 - `yeknal-product-scenes`: authored faux product UI for marketing and social surfaces, such as hero stills, feature cards, cursor demos, and bento grids, built from the real product's tokens and exported with the artifact kept as evidence. It names Stageshow as an MIT-licensed reference implementation without vendoring it.
 
 ### Research and response modes
@@ -260,7 +260,7 @@ The skill is read-only by default and explicitly not legal advice. It never pres
 
 ### Code navigation
 
-`yeknal-code-graph` builds a local, model-free index of a repository and answers with one ranked, budgeted slice instead of a sequence of guessed searches. It is deliberately not GraphRAG: nothing is extracted by a model, so building costs no tokens. Its own measurements are published with it, including the recall it misses against plain `grep`, because the honest claim is fewer orientation turns in a large repository, not an escape from a usage limit.
+`yeknal-code-graph` builds a local, model-free index of a repository and answers with one ranked, budgeted slice instead of a sequence of guessed searches. It is deliberately not GraphRAG: nothing is extracted by a model, so building costs no tokens. Its own measurements are published with it, including the recall it misses against plain `grep`, because the honest claim is fewer orientation turns in a large repository, not an escape from a usage limit. Before a change to a shared file, `--impact` lists its direct and indirect importers and the tests that reach it.
 
 ## Upstream review
 

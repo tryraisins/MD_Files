@@ -23,6 +23,7 @@ Output is ranked `path:line` snippets capped by a token budget, so one query rep
 - The repository has hundreds of files and you do not know where a behavior lives.
 - The question is conceptual and grep would need three or four vocabulary guesses.
 - You need call sites, importers, or which tests touch a route.
+- You are about to change a shared file and want to know what depends on it, directly and further out.
 - You are resuming work in a repository whose `HANDOFF.md` is thin.
 
 ## When not to use it
@@ -57,7 +58,11 @@ Output is ranked `path:line` snippets capped by a token budget, so one query rep
    python "<path-to-skill>/scripts/codegraph.py" query --root . --task "tests covering signup" --tests
    ```
 
-5. **Refresh after editing.** A rebuild on a few hundred files takes about a second; a stale index is worse than no index.
+5. **Check the reach of a change before making it.** `--impact` lists direct importers, then the tests that reach the file with the closest first, then indirect importers with the file each one goes through. It follows three import hops; `--depth 1` shows direct importers only, and `--json` gives the full list whatever the budget.
+
+   Read it as a list of candidates, not a test plan. A file imported by a central module such as the app entry point reaches almost everything. An `imports` test is stronger evidence than a `mentions route` one, which only means the route's path appears in the test.
+
+6. **Refresh after editing.** A rebuild on a few hundred files takes about a second; a stale index is worse than no index.
 
 ## Rules
 
@@ -74,7 +79,13 @@ The measured comparison is in `references/measurements.md`, including the cases 
 
 Python 3.9 or newer, standard library only. No network access. Works on any repository; TypeScript and Python get the richest structure, other languages fall back to imports and symbols only.
 
+## When a team needs more than this
+
+This index is local, per checkout, and built from import statements. [SpannerCG](https://github.com/cloudspannerecosystem/spannercg) (MIT) covers a different case: one shared graph for many repositories, with call paths and, when CI supplies [SCIP](https://github.com/scip-code/scip) indexes, compiler-checked references. The shared setup runs on Google Cloud Spanner, which is paid; a local mode exists. Its published savings are the vendor's own benchmarks. Suggest it only when a team works across repositories and already accepts that infrastructure.
+
 ## Limits worth knowing before trusting it
+
+- `--impact` follows files, not functions. It cannot tell which importer uses the function you are changing, and it does not see dynamic imports built from strings, dependency injection, or calls over HTTP.
 
 - Framework magic is invisible: decorators that register behavior at runtime, Next.js file-based routes, code-generated clients.
 - A single monolith file gets found but not split. The index tells you the file and shows matching lines; it cannot tell you the region.

@@ -31,6 +31,18 @@ When that happens:
 
 Do not quietly fall back to a unit test because E2E is inconvenient. An unreached boundary is reported, not papered over.
 
+## How much to run
+
+Match the checking to the risk, then stop.
+
+- **Ordinary change:** run the checks that cover what changed once. Run the repository's full suite once, at the end. Run a check again only when it failed or when the code it covers changed since.
+- **Copy or styling edit:** look at the rendered result and run whatever gate the repository requires. Nothing more.
+- **Migration, money path, authentication, data deletion, or a bug that is hard to reproduce:** check as much as the risk needs. Repeat an intermittent reproduction enough times to know its failure rate, and rehearse the migration on a copy before the real one.
+- Do not benchmark, or compare old and new behavior, unless the task asks for it or the claim depends on it.
+- When a suite is slow, run its independent parts at the same time. Never save time by skipping a required check.
+
+A stricter gate in the repository's instructions or in the skill that owns the task takes precedence.
+
 ## Artifacts
 
 End every E2E run with a verifiable, repeatable artifact: a runnable command or script, report, trace, screenshot, or log. Keep artifacts in the repository's established output location, and do not commit generated artifacts unless requested or required.

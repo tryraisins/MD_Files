@@ -6,7 +6,7 @@ metadata:
   source: https://github.com/cloudflare/security-audit-skill
   source-commit: c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
   baseline: Cloudflare security-audit skill; OWASP Top 10:2025 and OWASP ASVS 5.0
-  last-reviewed: "2026-12-07"
+  last-reviewed: "2026-12-22"
 ---
 
 # Security Audit
@@ -244,6 +244,7 @@ Read only the companions the target needs.
 | `references/HUNTING.md` | Hunter orchestration, candidate format, critic waves |
 | `references/VALIDATION-AND-REPORTING.md` | Phases 3 to 6, verification, artifact contracts |
 | `references/ATTACK-CLASSES.md` | Core, wildcard, and obvious-things attack prompts |
+| `references/WEB-PROOF.md` | What proves each common web class, in source and locally, and what is not enough |
 | `references/WEB-PROTOCOL-AND-AUTH.md` | HTTP framing, caching, authentication protocols |
 | `references/CLIENT-SIDE.md` | DOM injection, messaging trust, UI redress, prototype pollution |
 | `references/AI-AND-LLM.md` | Prompt injection, agent and tool use, output handling |

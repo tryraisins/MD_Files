@@ -1,15 +1,15 @@
 ---
 name: yeknal-code-film
-description: "Build and verify films drawn entirely in code (HTML canvas, three.js, Remotion, HyperFrames or headless Blender) and rendered frame by frame to MP4: a timing file as the master clock, every frame a pure function of time, numbers instead of adjectives, and motion measured rather than judged from stills. Use for animated loops, explainers, mascot films and launch clips made without a video editor."
+description: "Build and verify films drawn entirely in code (HTML canvas, three.js, Remotion, HyperFrames or headless Blender) and rendered frame by frame to MP4: a timing file as the master clock, every frame a pure function of time, numbers instead of adjectives, and motion measured rather than judged from stills. Use for animated loops, explainers, mascot films and launch clips made without a video editor, and for turning a screen recording into a product demo."
 metadata:
-  last-reviewed: "2026-12-13"
+  last-reviewed: "2026-12-22"
   source: "https://x.com/flxrnc/status/2120207374250049675"
   adapted: "Method from @flxrnc's public article 'The Fable 5.2 Motion Playbook' (2026-11-10), reworded; no prompts copied. Scripts written for this catalog."
 ---
 
 # Code film
 
-A code film is a page that can draw any moment of itself on demand, then gets rendered one frame at a time into a video file. Nothing is recorded from the screen and nothing is timed by hand. When a film made this way fails, it usually fails in one of four ways: the hero is a dot, the picture froze while every check passed, the loop stutters at the seam, or the preview and the render disagree. This skill prevents all four by construction and measures for them before anyone calls the film done.
+A code film is a page that can draw any moment of itself on demand, then gets rendered one frame at a time into a video file. The render is never captured from the screen and nothing is timed by hand. A recording may be source material, once it has been split into frames. When a film made this way fails, it usually fails in one of four ways: the hero is a dot, the picture froze while every check passed, the loop stutters at the seam, or the preview and the render disagree. This skill prevents all four by construction and measures for them before anyone calls the film done.
 
 ## Where this fits
 
@@ -17,6 +17,7 @@ A code film is a page that can draw any moment of itself on demand, then gets re
 | --- | --- |
 | Deciding whether a video is justified, which shots, pacing, captions, "land, hold, cut" | `yeknal-animate` [rendered video](../yeknal-animate/references/rendered-video.md), first |
 | Building, rendering and checking the film in code | this skill |
+| A real screen recording cut into a short product demo | this skill, starting with [screen recording to demo](references/recording-to-demo.md) |
 | A single faux product still or a loop of five seconds or less | `yeknal-product-scenes` |
 | Motion inside a working interface | `yeknal-animate` |
 | Frames scrubbed by scroll, pointer or drag on a page | `yeknal-oil-motion` |
@@ -43,6 +44,7 @@ A code film is a page that can draw any moment of itself on demand, then gets re
 1. **Gate it.** Read `rendered-video.md` and settle the idea at its crudest: one sentence per shot. If it does not land as boxes and placeholder text, polish will not rescue it.
 2. **Write the brief** with the fields in [direction](references/direction.md): subject, time, palette, type, shots, easing, holds, bans, QA stills and loop. Every field is a number, a hex value or a frame range.
 3. **Write `timing.json`.** If there is music, derive the beats from the audio (librosa's beat tracker) rather than typing them.
+   For a screen recording, find the action and result frames and choose the crop first, with [screen recording to demo](references/recording-to-demo.md).
 4. **Build to the contract** in [render pipeline](references/render-pipeline.md): `window.renderAt(t)` draws time `t` from `t` alone, `window.__ready` turns true only after every asset loads, and `?render=1` stops the live loop. For a 3D character or prop, build it with [Blender by script](references/blender-by-script.md) and load the exported GLB.
 5. **Stills round.** Render the beat frames to a contact sheet. Fix framing, hero size and focus on the stills, once.
 6. **Seek check.** `node scripts/render-frames.mjs --url <page> --fps 60 --seek <frame>`. It must pass before any full render.
