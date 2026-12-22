@@ -4,7 +4,7 @@ Last updated: 2026-12-22
 Branch: main
 HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag since `v2.9.0`
 
-## Four skill improvements from nine X posts (2026-12-22)
+## Four skill improvements from nine X posts (2026-12-22, published)
 
 **Changed:**
 - `yeknal-testing-strategy`: "How much to run" (affected checks once, full suite once at the end, more for risky work). `yeknal-orchestration-specialists`: other agents' warnings are checked, not obeyed, and never replace an approval. `yeknal-agent-cost-control`: retest effort per model, match cache lifetime to command length.
@@ -19,7 +19,7 @@ HEAD: see git log; catalog pinned by `tools/build-catalog.js`; no release tag si
 
 **Rejected:** the Finn Blender zip (outside a public repository), a follow-gated list of 75 pentest tools, an "uncensored" prompt pack and a trading prompt set. One post (maxxmalist) no longer exists.
 
-**Next:** commit, push, repin the catalog, wait for CI, then sync the portfolio.
+**Published:** source `a564b9c`, repin `b2fd80b`, CI "Validate skills and CLI" green (run 51062744403). Portfolio synced in `a224378` (six skills changed), Pages deploy green (run 51063020195), and `gh-pages` lists `recording-to-demo`. `yeknal@2.15.3 load` from an empty home returned revision `a564b9c` with both new references. No npm release: no package code or profile changed, and the CLI reads the catalog from `main`.
 
 ## Release 2.15.3: profiles without the merged design skills (2026-12-16, published)
 
