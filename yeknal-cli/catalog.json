@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "fdef0d27e9eb4aed6d0704e8ec71076bde5c6b80",
+  "sourceRevision": "a564b9c3d744b8373289d6d32464a5ca22ce3a97",
   "version": "2.15.3",
   "skills": [
     {
@@ -57,7 +57,7 @@
         "yeknal-agent-cost-control",
         "you"
       ],
-      "version": "d07d4f3b10532cd8f9f69748c84e391b8ed9b4e5de586ca5b2ec014d42567e8e",
+      "version": "cbe94aaf94ada5ad231e3feb48a32480fff4d1bc12b5454b968c917d253c1404",
       "files": [
         {
           "path": "references/measurement.md",
@@ -66,8 +66,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "f7c4fda30175bed0d9eff4a9676618a4828b2f76a7bd53fca64a9627b3a73a22",
-          "size": 6347
+          "sha256": "1457e9af09fc9c9b91a6244a21e6b4900e0c5d0f13ee2ea517eff0b7c57b45a0",
+          "size": 7544
         }
       ]
     },
@@ -501,7 +501,7 @@
     },
     {
       "name": "yeknal-code-film",
-      "description": "Build and verify films drawn entirely in code (HTML canvas, three.js, Remotion, HyperFrames or headless Blender) and rendered frame by frame to MP4: a timing file as the master clock, every frame a pure function of time, numbers instead of adjectives, and motion measured rather than judged from stills. Use for animated loops, explainers, mascot films and launch clips made without a video editor.",
+      "description": "Build and verify films drawn entirely in code (HTML canvas, three.js, Remotion, HyperFrames or headless Blender) and rendered frame by frame to MP4: a timing file as the master clock, every frame a pure function of time, numbers instead of adjectives, and motion measured rather than judged from stills. Use for animated loops, explainers, mascot films and launch clips made without a video editor, and for turning a screen recording into a product demo.",
       "keywords": [
         "code",
         "film",
@@ -514,7 +514,7 @@
         "workflow",
         "yeknal-code-film"
       ],
-      "version": "7071e5e99a231c532eaed4d4b048746b516969a5f9ff245cb7bfa5c8ed9e3b11",
+      "version": "3e73a5c90fb3fcc05a871a91b8761429cbb0ac899246db1b2adc3fe4e3efa72d",
       "files": [
         {
           "path": "references/blender-by-script.md",
@@ -532,9 +532,14 @@
           "size": 5099
         },
         {
+          "path": "references/recording-to-demo.md",
+          "sha256": "684e7c06b8e8c7a3988c3974301261cf80b49be93418bbe46dca322b8f1a2c2d",
+          "size": 5454
+        },
+        {
           "path": "references/render-pipeline.md",
-          "sha256": "d737f50c3c52e6251d06cc9f5155593b068af3d64b83d990f09b7c20efd9bbb8",
-          "size": 5159
+          "sha256": "155b9cdfb77904e350ac8079aa259c5a8a5b493ccc325453fccea737d3e6262b",
+          "size": 5296
         },
         {
           "path": "scripts/motion-qa.mjs",
@@ -548,8 +553,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "6e8bf5a30bd569cdb1f2d77eec2eb7574e8344b67c5d31a591252e60778106a2",
-          "size": 6709
+          "sha256": "b4ecda03757f52b4808cd03576442b538cc15556624ac18c5d4abe16f1ecb234",
+          "size": 7146
         }
       ]
     },
@@ -564,10 +569,14 @@
         "graph",
         "knowing",
         "limits",
+        "more",
+        "needs",
         "not",
         "requirements",
         "rules",
         "saves",
+        "team",
+        "than",
         "this",
         "trusting",
         "use",
@@ -577,22 +586,22 @@
         "worth",
         "yeknal-code-graph"
       ],
-      "version": "4a9d20c8511c4883d81883f750e9dcb2ea521064ae81d6b789f61dac5cad1f6b",
+      "version": "5b68b44636171229a83708552b3bb3cedd1bdd84ee30b1fc2f777c7c3125c491",
       "files": [
         {
           "path": "references/measurements.md",
-          "sha256": "91efff02338c012b9fef85e2ef4647979e2dacc75ab1249339d6151d7443dc2f",
-          "size": 2847
+          "sha256": "2b31a9e5ce1d49067e5087d0915bb1d3770cbcaceda372cac23e68739428b772",
+          "size": 3830
         },
         {
           "path": "scripts/codegraph.py",
-          "sha256": "a9515e335843ec375e668a58d3f65efbd3442d18e103a7e944bc1e9a82ccf61b",
-          "size": 22237
+          "sha256": "5037bb572557c4f6b32a3f990a55235fdf67b329adfa9acf23ad77a349f620f9",
+          "size": 26910
         },
         {
           "path": "SKILL.md",
-          "sha256": "ecd4bbbc6d4464112e3000c3b45be6c5d5ad8d659d74f47ac75a93e419eeeae3",
-          "size": 4938
+          "sha256": "af127388ca49235cc72ca9eca785dd338a4902430cfaab484ec30386401e964f",
+          "size": 6444
         }
       ]
     },
@@ -1821,12 +1830,12 @@
         "workflow",
         "yeknal-orchestration-specialists"
       ],
-      "version": "bc1c25927f328cf3cffef376995f924b268ab4cd31a99de70a0ed45e8e82e884",
+      "version": "099106e7d0f35c3a288b7e0a6a606261264c309c0e6eb675836154f00ab45b3f",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "3603640c74447e22b33838964b31e190679e368410cc914f9814cb5b966bfd41",
-          "size": 2184
+          "sha256": "27304c215b2cbbd8f4b50ca8921f71dacd499f0af9f845ec0bc0c5decb5f2d3f",
+          "size": 2716
         }
       ]
     },
@@ -2408,7 +2417,7 @@
         "workflow",
         "yeknal-security-audit"
       ],
-      "version": "3abe542ff732f52d988b307d2a4c88e6546ba161f8fd9c7729db66064dcd171e",
+      "version": "ae254a67e98ea6dc66374fecb4733e1bd3a50aa52b8a14e8cd88aef8eb72eaf3",
       "files": [
         {
           "path": "LICENSE.txt",
@@ -2447,8 +2456,8 @@
         },
         {
           "path": "references/HUNTING.md",
-          "sha256": "4130d6316898221451d2e3bcc65ee5d31ed5b44db22eb57512b87e14a8f00663",
-          "size": 23582
+          "sha256": "2aaf7f703c701baedfc719cfde8c7856a320f0c5ca535a15bee85f3d9e4f8d60",
+          "size": 23750
         },
         {
           "path": "references/MEMORY-SAFETY-AND-BINARY.md",
@@ -2477,8 +2486,13 @@
         },
         {
           "path": "references/VALIDATION-AND-REPORTING.md",
-          "sha256": "4ce84dfd80a1cd36638aab2ae2df104edb9dfe40c959f312e6b38bb0a4022bb3",
-          "size": 19605
+          "sha256": "0d29765dc0beb98cb813a652cd546910914e442f759202634cc820f37fa8a747",
+          "size": 19673
+        },
+        {
+          "path": "references/WEB-PROOF.md",
+          "sha256": "e84a6911ef0bd0bffb71dbba63ec3522ecd1b94dae282465ff391711326a35df",
+          "size": 7243
         },
         {
           "path": "references/WEB-PROTOCOL-AND-AUTH.md",
@@ -2502,8 +2516,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "3722545c08a3dcba00a772616facd52625ac720ee010e54adae8e460ff2555ce",
-          "size": 24132
+          "sha256": "153fa96d7827e150771f80c110980524995ea2039db71101cfb175a7f667ec38",
+          "size": 24245
         }
       ]
     },
@@ -2856,19 +2870,22 @@
         "cannot",
         "e2e",
         "end-to-end",
+        "how",
+        "much",
         "only",
         "reach",
+        "run",
         "strategy",
         "testing",
         "when",
         "yeknal-testing-strategy"
       ],
-      "version": "cca40b607bb4fb82217f87cbb308f02f9defed1d61067acc04e810c8cf440a58",
+      "version": "cbb9d35b2712701ca8a14f7598f5d60dfee7d2df3e0c351d54dfffd63415b208",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "c51adb8f2124433a22fa468f7af35f7d2fb3d9ab90993f14cdc6b43d1d4c9c89",
-          "size": 3084
+          "sha256": "09cf817a621a388254fb991bd427969bd777095821e786c2c3237d0e842d0ffb",
+          "size": 4052
         }
       ]
     },
